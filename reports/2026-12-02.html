@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maritime Bulletin 326</title>
+<style>html{visibility:hidden;}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Public+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../auth-gate.css">
+<style>
+  :root{
+    --paper:#EEF2F1;
+    --surface:#FFFFFF;
+    --surface-2:#E4EAE8;
+    --ink:#16232C;
+    --ink-soft:#2B3A42;
+    --muted:#5B6D72;
+    --line:#D7DEDC;
+    --line-strong:#BFC9C6;
+    --accent:#1D5C8A;
+    --accent-strong:#0E3A57;
+    --accent-tint:#DCE9F1;
+    --highlight:#B9711F;
+    --highlight-tint:#F3E4D1;
+    --good:#3C7A5A;
+    --shadow:0 1px 2px rgba(14,58,87,0.06), 0 8px 24px rgba(14,58,87,0.06);
+    --radius:14px;
+    --radius-sm:8px;
+    --font-display:'Fraunces', Georgia, 'Noto Serif KR', serif;
+    --font-body:'Public Sans', -apple-system, 'Noto Sans KR', sans-serif;
+    --font-mono:'JetBrains Mono', ui-monospace, 'Noto Sans Mono', monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --paper:#0B1720;
+      --surface:#101F29;
+      --surface-2:#16262F;
+      --ink:#E9EEF0;
+      --ink-soft:#CBD6D9;
+      --muted:#8EA1A6;
+      --line:#22343D;
+      --line-strong:#2E434D;
+      --accent:#5EA6D8;
+      --accent-strong:#8FC4E8;
+      --accent-tint:#16303F;
+      --highlight:#E0A54C;
+      --highlight-tint:#2E2415;
+      --good:#6FBE94;
+      --shadow:0 1px 2px rgba(0,0,0,0.3), 0 12px 28px rgba(0,0,0,0.35);
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#0B1720;
+    --surface:#101F29;
+    --surface-2:#16262F;
+    --ink:#E9EEF0;
+    --ink-soft:#CBD6D9;
+    --muted:#8EA1A6;
+    --line:#22343D;
+    --line-strong:#2E434D;
+    --accent:#5EA6D8;
+    --accent-strong:#8FC4E8;
+    --accent-tint:#16303F;
+    --highlight:#E0A54C;
+    --highlight-tint:#2E2415;
+    --good:#6FBE94;
+    --shadow:0 1px 2px rgba(0,0,0,0.3), 0 12px 28px rgba(0,0,0,0.35);
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:var(--font-body); line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent);}
+  ::selection{ background:var(--accent-tint); }
+  .wrap{ max-width:960px; margin:0 auto; padding:0 24px; }
+
+  /* ---------- masthead ---------- */
+  header.masthead{
+    position:sticky; top:0; z-index:40;
+    background:var(--paper);
+    border-bottom:1px solid var(--line);
+    backdrop-filter:blur(6px);
+  }
+  .masthead-inner{
+    max-width:960px; margin:0 auto; padding:14px 24px;
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+  }
+  .brand{ display:flex; align-items:baseline; gap:8px; flex:none; text-decoration:none; color:inherit; }
+  .brand:hover .word{ color:var(--accent); }
+  .brand:hover{ text-decoration:none; }
+  .brand .word{
+    font-family:var(--font-display); font-weight:600; font-size:17px;
+    letter-spacing:0.01em; white-space:nowrap; transition:color .12s ease;
+  }
+  .brand .issue{
+    font-family:var(--font-mono); font-size:11.5px; color:var(--muted);
+    border-left:1px solid var(--line-strong); padding-left:8px; white-space:nowrap;
+  }
+  .home-link{
+    width:34px; height:34px; border-radius:999px; border:1px solid var(--line-strong);
+    background:var(--surface); display:flex; align-items:center; justify-content:center;
+    flex:none; color:var(--ink-soft); text-decoration:none;
+  }
+  .home-link:hover{ background:var(--accent); border-color:var(--accent); color:#fff; text-decoration:none; }
+  .home-link svg{ width:16px; height:16px; }
+  nav.jump{ display:flex; gap:0; overflow-x:auto; scrollbar-width:none; flex:1 1 auto; min-width:0; justify-content:flex-start; }
+  nav.jump::-webkit-scrollbar{ display:none; }
+  nav.jump a{
+    font-size:12px; font-weight:600; color:var(--muted); text-decoration:none;
+    padding:7px 8px; border-radius:999px; white-space:nowrap;
+  }
+  nav.jump a:hover{ background:var(--surface-2); color:var(--ink); }
+  .theme-toggle{
+    width:34px; height:34px; border-radius:999px; border:1px solid var(--line-strong);
+    background:var(--surface); cursor:pointer; display:flex; align-items:center; justify-content:center;
+    flex:none; color:var(--ink-soft);
+  }
+  .theme-toggle svg{ width:16px; height:16px; }
+
+  .masthead-controls{ display:flex; align-items:center; gap:8px; flex:none; }
+  .menu-wrap{ position:relative; flex:none; }
+  .menu-toggle{
+    width:34px; height:34px; border-radius:999px; border:1px solid var(--line-strong);
+    background:var(--surface); cursor:pointer; display:flex; align-items:center; justify-content:center;
+    color:var(--ink-soft);
+  }
+  .menu-toggle svg{ width:16px; height:16px; }
+  .menu-toggle[aria-expanded="true"]{ background:var(--accent); border-color:var(--accent); color:#fff; }
+  .menu-panel{
+    position:absolute; top:calc(100% + 8px); right:0; width:248px; z-index:60;
+    background:var(--surface); border:1px solid var(--line-strong); border-radius:12px;
+    box-shadow:var(--shadow); padding:8px; display:flex; flex-direction:column; gap:1px;
+    max-height:calc(100vh - 76px); overflow-y:auto;
+  }
+  .menu-panel[hidden]{ display:none; }
+  .menu-group-label{
+    font-family:var(--font-mono); font-size:10.5px; letter-spacing:0.06em; text-transform:uppercase;
+    color:var(--muted); padding:8px 10px 4px;
+  }
+  .menu-panel a{
+    font-size:13px; color:var(--ink-soft); text-decoration:none; padding:8px 10px; border-radius:7px;
+  }
+  .menu-panel a:hover{ background:var(--surface-2); color:var(--ink); }
+  .menu-panel a.sub{ font-size:12.5px; color:var(--muted); padding-left:16px; }
+  .menu-divider{ height:1px; background:var(--line); margin:6px 4px; }
+
+  /* ---------- hero ---------- */
+  .hero{ padding:56px 0 36px; }
+  .eyebrow{
+    font-family:var(--font-mono); font-size:12px; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--accent); display:flex; align-items:center; gap:10px; margin-bottom:16px;
+  }
+  .eyebrow .dot{ width:6px; height:6px; border-radius:50%; background:var(--highlight); }
+  h1{
+    font-family:var(--font-display); font-weight:600; font-size:clamp(32px,5vw,46px);
+    line-height:1.12; margin:0 0 18px; text-wrap:balance; color:var(--accent-strong);
+  }
+  .lede{
+    font-size:16.5px; color:var(--ink-soft); max-width:64ch; margin:0 0 4px;
+  }
+  .lede b{ color:var(--ink); }
+  .source-line{
+    margin-top:14px; font-family:var(--font-mono); font-size:12px; color:var(--muted);
+  }
+
+  /* ---------- manifest / kpi strip ---------- */
+  .manifest{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:1px;
+    background:var(--line); border:1px solid var(--line); border-radius:var(--radius);
+    overflow:hidden; margin:32px 0 8px;
+  }
+  .manifest .cell{ background:var(--surface); padding:18px 18px; }
+  .manifest .cell .num{
+    font-family:var(--font-display); font-weight:600; font-size:28px; color:var(--ink);
+    font-variant-numeric:tabular-nums;
+  }
+  .manifest .cell .lbl{ font-size:12.5px; color:var(--muted); margin-top:4px; }
+  @media (max-width:720px){ .manifest{ grid-template-columns:repeat(2,1fr); } }
+
+  /* ---------- top stories ---------- */
+  .top-stories{ margin:40px 0 0; scroll-margin-top:76px; }
+  .top-stories h2.mini{
+    font-family:var(--font-mono); font-size:12px; text-transform:uppercase; letter-spacing:0.07em;
+    color:var(--muted); margin:0 0 16px; font-weight:600;
+  }
+  .story-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+  .story-card{
+    display:block; background:var(--surface); border:1px solid var(--line); border-radius:12px;
+    padding:16px 16px 14px; text-decoration:none; color:inherit; transition:border-color .15s;
+  }
+  .story-card:hover{ border-color:var(--accent); }
+  .story-card .cat-label{
+    font-family:var(--font-body); font-weight:600; font-size:11px; letter-spacing:0.02em; color:var(--accent);
+    margin-bottom:8px; display:block;
+  }
+  .story-card h3{ font-family:var(--font-display); font-size:15.5px; font-weight:600; margin:0 0 8px; line-height:1.35; color:var(--ink); }
+  .story-card p{ font-size:12.5px; color:var(--muted); margin:0; line-height:1.5; }
+  @media (max-width:820px){ .story-grid{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:560px){ .story-grid{ grid-template-columns:1fr; } }
+
+  /* ---------- key indicators ---------- */
+  .indicators{ margin:44px 0 0; scroll-margin-top:76px; }
+  .indicators h2.mini{
+    font-family:var(--font-mono); font-size:12px; text-transform:uppercase; letter-spacing:0.07em;
+    color:var(--muted); margin:0 0 16px; font-weight:600;
+  }
+  .ind-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:14px; }
+  .ind-card{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    padding:18px 20px; scroll-margin-top:76px;
+  }
+  .ind-card h3{ font-family:var(--font-display); font-size:14.5px; font-weight:600; margin:0 0 3px; color:var(--ink); }
+  .ind-card .ind-note{ font-size:11.5px; color:var(--muted); margin:0 0 14px; }
+  .ind-row{ display:grid; grid-template-columns:112px 1fr 56px; align-items:center; gap:10px; padding:4px 0; }
+  .ind-row .ilbl{ font-size:12px; color:var(--ink-soft); }
+  .ind-row .itrack{ height:9px; background:var(--surface-2); border-radius:4px; overflow:hidden; }
+  .ind-row .ifill{ height:100%; border-radius:4px; background:var(--accent); }
+  .ind-row .ifill.dim{ background:var(--line-strong); }
+  .ind-row .ival{ font-family:var(--font-mono); font-size:11.5px; color:var(--ink-soft); text-align:right; font-variant-numeric:tabular-nums; }
+  .ind-card .ind-src{ margin-top:12px; font-family:var(--font-mono); font-size:10.5px; color:var(--muted); }
+  .ind-card .ind-src a{ color:var(--accent); text-decoration:none; border-bottom:1px dotted var(--accent); }
+  .ind-card .ind-src a:hover{ border-bottom-style:solid; }
+  @media (max-width:720px){ .ind-grid{ grid-template-columns:1fr; } .ind-row{ grid-template-columns:96px 1fr 48px; } }
+
+  /* ---------- distribution bar chart ---------- */
+  .chart-block{ margin:44px 0 8px; }
+  .chart-block h2.mini{
+    font-family:var(--font-mono); font-size:12px; text-transform:uppercase; letter-spacing:0.07em;
+    color:var(--muted); margin:0 0 16px; font-weight:600;
+  }
+  .bar-row{ display:grid; grid-template-columns:150px 1fr 34px; align-items:center; gap:12px; padding:6px 0; }
+  .bar-row .name{ font-size:13.5px; color:var(--ink-soft); }
+  .bar-track{ height:10px; background:var(--surface-2); border-radius:4px; overflow:hidden; }
+  .bar-fill{ height:100%; background:var(--accent); border-radius:4px; }
+  .bar-row .count{ font-family:var(--font-mono); font-size:12.5px; color:var(--muted); text-align:right; font-variant-numeric:tabular-nums; }
+
+  /* ---------- summary ---------- */
+  .summary{ margin:48px 0; padding:24px 26px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); }
+  .summary h2{ font-family:var(--font-display); font-size:20px; font-weight:600; margin:0 0 12px; color:var(--accent-strong); }
+  .summary p{ margin:0 0 12px; color:var(--ink-soft); font-size:15px; }
+  .summary p:last-child{ margin-bottom:0; }
+
+  /* ---------- category sections ---------- */
+  section.cat{ margin:56px 0; scroll-margin-top:76px; }
+  .cat-head{ display:flex; align-items:baseline; gap:12px; margin-bottom:6px; border-bottom:2px solid var(--ink); padding-bottom:12px; }
+  .cat-head .idx{ font-family:var(--font-mono); font-size:13px; color:var(--accent); font-weight:600; }
+  .cat-head h2{ font-family:var(--font-display); font-size:24px; font-weight:600; margin:0; }
+  .cat-head .cnt{ margin-left:auto; font-family:var(--font-mono); font-size:12.5px; color:var(--muted); }
+  .cat-desc{ font-size:13.5px; color:var(--muted); margin:10px 0 22px; max-width:64ch; }
+
+  .article{ padding:18px 0; border-bottom:1px solid var(--line); }
+  .article:last-child{ border-bottom:none; }
+  .article h3{ font-family:var(--font-display); font-size:17px; font-weight:600; margin:0 0 8px; line-height:1.4; }
+  .article p{ margin:0 0 10px; font-size:14.5px; color:var(--ink-soft); }
+  .article .meta{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .tag{ font-family:var(--font-mono); font-size:11px; padding:3px 8px; border-radius:5px; border:1px solid var(--line-strong); color:var(--muted); }
+  .tag.hl{ background:var(--highlight-tint); border-color:transparent; color:var(--highlight); font-weight:600; }
+  .src{ font-family:var(--font-mono); font-size:11.5px; color:var(--muted); }
+  .src::before{ content:"출처 · "; }
+  a.src{ color:var(--accent); text-decoration:none; border-bottom:1px dotted var(--accent); }
+  a.src:hover{ border-bottom-style:solid; }
+
+  /* ---------- footer ---------- */
+  footer{ margin-top:72px; padding:32px 0 56px; border-top:1px solid var(--line); }
+  footer .note{ font-size:13px; color:var(--muted); max-width:70ch; margin:0 0 10px; }
+  footer .gen{ font-family:var(--font-mono); font-size:11.5px; color:var(--muted); margin-top:18px; }
+
+  @media (max-width:640px){
+    nav.jump{ display:none; }
+    .manifest{ grid-template-columns:repeat(2,1fr); }
+    .bar-row{ grid-template-columns:104px 1fr 28px; }
+  }
+
+  /* ---------- back to top ---------- */
+  .back-to-top{
+    position:fixed; right:20px; bottom:20px; z-index:50;
+    width:42px; height:42px; border-radius:999px; border:1px solid var(--line-strong);
+    background:var(--surface); color:var(--ink-soft); box-shadow:var(--shadow);
+    display:flex; align-items:center; justify-content:center; cursor:pointer;
+    opacity:0; visibility:hidden; transform:translateY(8px);
+    transition:opacity .15s ease, transform .15s ease, background .12s ease;
+  }
+  .back-to-top.show{ opacity:1; visibility:visible; transform:translateY(0); }
+  .back-to-top:hover{ background:var(--accent); border-color:var(--accent); color:#fff; }
+  .back-to-top svg{ width:18px; height:18px; }
+</style>
+</head>
+<body>
+
+<div id="authGate" class="auth-gate">
+  <div class="auth-card">
+    <p class="auth-brand">MEGALINE</p>
+    <p class="auth-sub">Daily Maritime Report 로그인</p>
+    <form id="authForm">
+      <input type="email" id="authEmail" placeholder="이메일" autocomplete="username" required>
+      <input type="password" id="authPassword" placeholder="비밀번호" autocomplete="current-password" required>
+      <button type="submit">로그인</button>
+      <p class="auth-error" id="authError" hidden></p>
+    </form>
+    <a href="#" id="authForgot" class="auth-forgot">비밀번호를 잊으셨나요?</a>
+  </div>
+</div>
+<script>
+  // Optimistic reveal: if this browser was signed in last time, show the page
+  // immediately instead of waiting for Firebase's async session check (that
+  // check still runs via auth-gate.js and will correct this if it was wrong).
+  (function () {
+    try {
+      if (localStorage.getItem("mgDailyReportAuthed") === "1") {
+        var g = document.getElementById("authGate");
+        if (g) g.style.display = "none";
+        document.documentElement.style.visibility = "visible";
+      }
+    } catch (e) {}
+  })();
+</script>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="brand" href="../" title="MEGALINE Daily Report 허브로 돌아가기">
+      <span class="word">Maritime Bulletin</span>
+      <span class="issue">No.326</span>
+    </a>
+    <nav class="jump">
+      <a href="#offshore">오프쇼어·구난</a>
+      <a href="#liner">컨테이너·선사</a>
+      <a href="#yard">조선·기술</a>
+      <a href="#port">항만·물류</a>
+      <a href="#security">해상안보</a>
+      <a href="#navy">해군·관공선</a>
+      <a href="#safety">안전·인력</a>
+    </nav>
+    <div class="masthead-controls">
+      <a class="home-link" href="../" aria-label="전체 리포트 목록으로" title="전체 리포트 목록으로">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"></path><path d="M5.5 10v9a1 1 0 0 0 1 1H9.5v-6h5v6H17.5a1 1 0 0 0 1-1v-9"></path></svg>
+      </a>
+      <button class="theme-toggle" id="themeToggle" aria-label="테마 전환" title="라이트/다크 전환">
+        <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></svg>
+      </button>
+      <div class="menu-wrap">
+        <button class="menu-toggle" id="menuToggle" aria-haspopup="true" aria-expanded="false" aria-controls="menuPanel" aria-label="차트 바로가기 메뉴" title="차트 바로가기">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+        </button>
+        <div class="menu-panel" id="menuPanel" role="menu" hidden>
+          <div class="menu-group-label">차트 바로가기</div>
+          <a href="#top-stories" role="menuitem">오늘의 주요 기사</a>
+          <a href="#kpi" role="menuitem">브리핑 개요 지표</a>
+          <a href="#dist-chart" role="menuitem">카테고리별 기사 분포</a>
+          <div class="menu-divider"></div>
+          <div class="menu-group-label">카테고리별 상세</div>
+          <a href="#offshore" role="menuitem">A · 오프쇼어·구난</a>
+          <a href="#liner" role="menuitem">B · 컨테이너·선사</a>
+          <a href="#yard" role="menuitem">C · 조선·기술</a>
+          <a href="#port" role="menuitem">D · 항만·물류</a>
+          <a href="#security" role="menuitem">E · 해상안보</a>
+          <a href="#navy" role="menuitem">F · 해군·관공선</a>
+          <a href="#safety" role="menuitem">G · 안전·인력</a>
+          <div class="menu-divider"></div>
+          <div class="menu-group-label">핵심 지표</div>
+          <a class="sub" href="#ind-orderbook" role="menuitem">· 중국 벌커·탱커 인도</a>
+          <a class="sub" href="#ind-hengli" role="menuitem">· Hengli 인도 계획</a>
+          <a class="sub" href="#ind-rates" role="menuitem">· 운임 vs 원가</a>
+          <a class="sub" href="#ind-wcsa" role="menuitem">· 아시아–남미서안 점유율</a>
+          <a class="sub" href="#ind-mersin" role="menuitem">· 메르신항 확장</a>
+          <a class="sub" href="#ind-lng" role="menuitem">· 中 LNG-레디 기항</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <div class="eyebrow"><span class="dot"></span>DAILY BRIEFING · MEGALINE 참고용</div>
+    <h1>2026년 12월 2일자<br>해운·조선업계 데일리 브리핑</h1>
+    <p class="lede">Maasmond Maritime이 발행하는 <b>Daily Collection of Maritime Press Clippings 제326호</b>(2026-12-02, 45,300+ 구독자 대상 배포)를 분석해 오프쇼어·구난, 컨테이너·선사, 조선·기술, 항만·물류, 해상안보, 해군·관공선, 안전·인력 7개 영역으로 재구성한 브리핑입니다. 브라질 Bacalhau FPSO 가동 중단 등 오프쇼어 섹션은 Megaline 사업과의 연관성을 우선 검토했습니다.</p>
+    <div class="source-line">원본 · Google Drive "20261202_326-02-12-2026.pdf" (Drive 폴더 1zpoB58gu98WD74_k4kMMKUk0Sd1dSh-P)</div>
+  </section>
+
+  <section class="top-stories" id="top-stories">
+    <h2 class="mini">오늘의 주요 기사</h2>
+    <div class="story-grid">
+      <a class="story-card" href="#art-orderbook">
+        <span class="cat-label">C · 조선·기술</span>
+        <h3>글로벌 오더북 172.3M CGT, 사상 최대</h3>
+        <p>중국 벌커·탱커 2028년까지 9,270만 DWT 인도 예정 — 2025년 실적의 3배.</p>
+      </a>
+      <a class="story-card" href="#art-marsa">
+        <span class="cat-label">E · 해상안보</span>
+        <h3>소말리아 해적, 예멘서 출발해 UAE 선박 납치</h3>
+        <p>MV Marsa Virgo 피랍 — 예멘 영토 발진 첫 사례.</p>
+      </a>
+      <a class="story-card" href="#art-bacalhau">
+        <span class="cat-label">A · 오프쇼어·구난</span>
+        <h3>Bacalhau FPSO, 사고로 최대 8주 생산 중단</h3>
+        <p>Equinor 운영 산투스 분지 프리솔트 FPSO, 원인 조사 중.</p>
+      </a>
+      <a class="story-card" href="#art-maersk-one">
+        <span class="cat-label">B · 컨테이너·선사</span>
+        <h3>Maersk–ONE, 첫 글로벌 남북항로 VSA 추진</h3>
+        <p>아시아–남미 서안 합산 점유율 25% — 규제 심사 변수.</p>
+      </a>
+      <a class="story-card" href="#art-rasisa">
+        <span class="cat-label">E · 해상안보</span>
+        <h3>사우디 연합군, 후티 Ras Isa 연료항 공습</h3>
+        <p>후티는 제다항 공격 주장 — 홍해 남부 위협 수준 '상당'.</p>
+      </a>
+      <a class="story-card" href="#art-cmacgm">
+        <span class="cat-label">B · 컨테이너·선사</span>
+        <h3>CMA CGM, 첫 자사 소유 PCTC 2척 매입</h3>
+        <p>EPS로부터 7,000CEU급 2척 — 21척 자동차선단 목표.</p>
+      </a>
+    </div>
+  </section>
+
+  <div class="manifest" id="kpi">
+    <div class="cell"><div class="num">18</div><div class="lbl">분석 기사 수</div></div>
+    <div class="cell"><div class="num">7</div><div class="lbl">분류 카테고리</div></div>
+    <div class="cell"><div class="num">172.3M</div><div class="lbl">글로벌 오더북(CGT)</div></div>
+    <div class="cell"><div class="num">20일</div><div class="lbl">메르신항 최장 대기</div></div>
+  </div>
+
+  <div class="chart-block" id="dist-chart">
+    <h2 class="mini">카테고리별 기사 분포</h2>
+    <div class="bar-row"><div class="name">항만·물류</div><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><div class="count">4</div></div>
+    <div class="bar-row"><div class="name">컨테이너·선사</div><div class="bar-track"><div class="bar-fill" style="width:75%"></div></div><div class="count">3</div></div>
+    <div class="bar-row"><div class="name">해군·관공선</div><div class="bar-track"><div class="bar-fill" style="width:75%"></div></div><div class="count">3</div></div>
+    <div class="bar-row"><div class="name">오프쇼어·구난</div><div class="bar-track"><div class="bar-fill" style="width:50%"></div></div><div class="count">2</div></div>
+    <div class="bar-row"><div class="name">조선·기술</div><div class="bar-track"><div class="bar-fill" style="width:50%"></div></div><div class="count">2</div></div>
+    <div class="bar-row"><div class="name">해상안보</div><div class="bar-track"><div class="bar-fill" style="width:50%"></div></div><div class="count">2</div></div>
+    <div class="bar-row"><div class="name">안전·인력</div><div class="bar-track"><div class="bar-fill" style="width:50%"></div></div><div class="count">2</div></div>
+  </div>
+
+  <section class="indicators" id="indicators">
+    <h2 class="mini">핵심 지표 한눈에 보기</h2>
+    <div class="ind-grid">
+      <div class="ind-card" id="ind-orderbook">
+        <h3>중국 벌커·탱커 인도 예정, 과거 최고치의 1.5배</h3>
+        <p class="ind-note">중국 조선소 벌크선·탱커 인도량(백만 DWT) — 2028년까지 예정분 vs 과거 실적.</p>
+        <div class="ind-row"><div class="ilbl">2028년까지 인도 예정</div><div class="itrack"><div class="ifill" style="width:100%"></div></div><div class="ival">92.7M DWT</div></div>
+        <div class="ind-row"><div class="ilbl">2011년 (역대 최고)</div><div class="itrack"><div class="ifill dim" style="width:68%"></div></div><div class="ival">62.6M DWT</div></div>
+        <div class="ind-row"><div class="ilbl">2025년 실적</div><div class="itrack"><div class="ifill dim" style="width:33%"></div></div><div class="ival">30.4M DWT</div></div>
+        <div class="ind-src">출처 · <a href="https://www.shipuniverse.com/?p=29111" target="_blank" rel="noopener">ShipUniverse (Banchero Costa)</a></div>
+      </div>
+      <div class="ind-card" id="ind-hengli">
+        <h3>Hengli 중공업, 2028년 연 200척 인도 목표</h3>
+        <p class="ind-note">Hengli 중공업 연간 상선 인도 척수(2026년은 1~10월, 2028년은 자체 목표).</p>
+        <div class="ind-row"><div class="ilbl">2024년</div><div class="itrack"><div class="ifill dim" style="width:2%"></div></div><div class="ival">4척</div></div>
+        <div class="ind-row"><div class="ilbl">2025년</div><div class="itrack"><div class="ifill dim" style="width:9%"></div></div><div class="ival">17척</div></div>
+        <div class="ind-row"><div class="ilbl">2026년 1~10월</div><div class="itrack"><div class="ifill dim" style="width:33%"></div></div><div class="ival">66척</div></div>
+        <div class="ind-row"><div class="ilbl">2028년 목표</div><div class="itrack"><div class="ifill" style="width:100%"></div></div><div class="ival">200척+</div></div>
+        <div class="ind-src">출처 · Imarine</div>
+      </div>
+      <div class="ind-card" id="ind-rates">
+        <h3>스팟운임, Maersk 단위원가의 1.8배</h3>
+        <p class="ind-note">Drewry WCI 2026년 9~11월 평균 vs Maersk 단위원가(FEU당 달러).</p>
+        <div class="ind-row"><div class="ilbl">WCI 9~11월 평균</div><div class="itrack"><div class="ifill" style="width:100%"></div></div><div class="ival">$4,422</div></div>
+        <div class="ind-row"><div class="ilbl">Maersk 단위원가</div><div class="itrack"><div class="ifill dim" style="width:55%"></div></div><div class="ival">$2,437</div></div>
+        <div class="ind-src">출처 · 출처 미표기(클리핑 원문)</div>
+      </div>
+      <div class="ind-card" id="ind-wcsa">
+        <h3>Maersk+ONE, 아시아–남미 서안 선복 25%</h3>
+        <p class="ind-note">아시아–남미 서안 항로 주간 선복 점유율(Linerlytica).</p>
+        <div class="ind-row"><div class="ilbl">Maersk+ONE 합산</div><div class="itrack"><div class="ifill" style="width:100%"></div></div><div class="ival">25.1%</div></div>
+        <div class="ind-row"><div class="ilbl">Maersk</div><div class="itrack"><div class="ifill dim" style="width:64%"></div></div><div class="ival">16.1%</div></div>
+        <div class="ind-row"><div class="ilbl">ONE</div><div class="itrack"><div class="ifill dim" style="width:36%"></div></div><div class="ival">9.0%</div></div>
+        <div class="ind-src">출처 · <a href="https://gcaptain.com/maersk-and-one-eye-landmark-global-north-south-shipping-alliance/" target="_blank" rel="noopener">gCaptain (The Loadstar)</a></div>
+      </div>
+      <div class="ind-card" id="ind-mersin">
+        <h3>메르신항, 처리능력 38% 확장 추진</h3>
+        <p class="ind-note">East Med Hub 2(4억5,500만 달러) 전후 연간 컨테이너 처리능력.</p>
+        <div class="ind-row"><div class="ilbl">확장 후</div><div class="itrack"><div class="ifill" style="width:100%"></div></div><div class="ival">360만 TEU</div></div>
+        <div class="ind-row"><div class="ilbl">현재</div><div class="itrack"><div class="ifill dim" style="width:72%"></div></div><div class="ival">260만 TEU</div></div>
+        <div class="ind-src">출처 · 출처 미표기(클리핑 원문)</div>
+      </div>
+      <div class="ind-card" id="ind-lng">
+        <h3>중국 LNG-레디 선박 월간 기항 4배 증가</h3>
+        <p class="ind-note">중국 항만 LNG 추진 가능 선박 월간 기항 횟수.</p>
+        <div class="ind-row"><div class="ilbl">2026년</div><div class="itrack"><div class="ifill" style="width:100%"></div></div><div class="ival">1,000회+</div></div>
+        <div class="ind-row"><div class="ilbl">2021년 말</div><div class="itrack"><div class="ifill dim" style="width:25%"></div></div><div class="ival">약 250회</div></div>
+        <div class="ind-src">출처 · <a href="https://www.kpler.com/blog/chinas-lng-ready-vessel-arrivals-have-quadrupled-container-ships-lead-the-shift" target="_blank" rel="noopener">Kpler</a></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="summary">
+    <h2>오늘의 핵심 흐름</h2>
+    <p>이번 호를 관통하는 축은 '공급의 과잉과 실행력의 부족'이 동시에 존재한다는 역설이다. Banchero Costa 집계로 주요 7개 선종 오더북은 172.3M CGT로 2007년 정점보다 31% 많고, Clarksons 기준 전체 상선 오더북도 226M CGT로 2008년 기록을 넘어섰다. 그러나 2020년 이후 조선 능력은 30% 늘어나는 데 그쳤고, 인도 실적이 없던 신생·재가동 조선소 106곳이 2028년 전 세계 인도량의 6분의 1을 떠안는 구조다. 주기관 조달을 선주에게 넘기는 사례까지 나오는 상황에서 인도 지연 규모가 2027~2028년 운임과 수익성을 좌우할 핵심 변수로 떠올랐다.</p>
+    <p>컨테이너 시장에서는 이 공급 압력에 대한 선사들의 대응이 분화하고 있다. Drewry WCI 9~11월 평균은 FEU당 4,422달러로 Maersk 단위원가를 크게 웃돌고 있어 4분기 실적은 예상보다 견조할 수 있지만, Xeneta는 2027년 30% 하락을 전망한다. Maersk–ONE의 글로벌 남북항로 VSA 추진은 선대 확장 대신 선복 공유로 동서항로 이외 시장을 공략하려는 시도이고, CMA CGM의 PCTC 직접 매입은 중국 완성차 수출 급증(3분기 +69%)을 겨냥해 용선 대신 자산 소유로 수익과 위험을 함께 떠안는 선택이다.</p>
+    <p>중동 안보는 물류 지도를 계속 다시 그리고 있다. 호르무즈 우회 화물로 메르신항 대기가 최장 20일까지 늘었고, 선사들은 해협 바깥 코르파칸에 양하한 뒤 육로로 걸프에 잇는 해상–육상–해상 루트를 상품화하고 있다. 홍해에서는 사우디 연합군의 Ras Isa 공습과 후티의 제다항 공격 주장이 맞물렸고, 아덴만에서는 소말리아 해적이 예멘 영토에서 출발해 선박을 장악하는 새로운 수법이 등장해 이 해역의 보험·항로 리스크가 한 단계 높아졌다.</p>
+    <p>오프쇼어 측면에서는 Equinor의 Bacalhau FPSO가 최대 8주 생산을 멈추며 대형 프리솔트 FPSO의 운영 리스크를 상기시켰다. 사고 원인 조사와 장비 교체가 진행되는 동안 수리용 기자재·모듈의 긴급 해상 운송 수요가 생길 수 있어 브라질 오프쇼어 동향은 주시할 필요가 있다. 한편 MSC BALTIC III 잔해 인양 완료, 네덜란드 해안경비대의 ENFORCER 투입은 해상풍력·가스전 확대로 북해·북대서양의 구난·긴급대응 수요가 구조적으로 늘고 있음을 보여준다.</p>
+  </div>
+
+  <section class="cat" id="offshore">
+    <div class="cat-head"><span class="idx">A</span><h2>오프쇼어·구난</h2><span class="cnt">2건</span></div>
+
+    <div class="article" id="art-bacalhau">
+      <h3>Bacalhau FPSO, 사고로 최대 8주 생산 중단</h3>
+      <p>브라질 산투스 분지 프리솔트 Bacalhau 유전의 FPSO에서 인명 피해 없는 사고가 발생해 생산이 <b>5~8주</b> 일시 중단됐다. 운영사 Equinor(40%)는 ANP에 이를 통보하고 안전 재가동 조치와 원인 조사를 진행 중이며, 파트너 Galp는 2026년 생산(약 13만 boepd)·EBITDA(약 50억 유로) 가이던스를 유지했다. 이 FPSO는 MODEC이 2021년 EPCI를 수주해 건조했다.</p>
+      <div class="meta"><span class="tag hl">HTV 연관</span><a class="src" href="https://brazilenergyinsight.com/2026/11/28/incident-halts-output-brazils-bacalhau-fpso-faces-up-to-eight-weeks-of-downtime/" target="_blank" rel="noopener">Brazil Energy Insight</a></div>
+    </div>
+
+    <div class="article">
+      <h3>MSC BALTIC III 잔해, 좌초 22개월 만에 완전 인양</h3>
+      <p>2025년 2월 뉴펀들랜드 Cedar Cove에 좌초한 컨테이너선 MSC BALTIC III의 마지막 선체 구간을 구난업체 Resolve Marine이 해안으로 끌어올렸다. 그동안 위험물 포함 컨테이너 <b>472개</b>와 벙커유 약 <b>1,700톤</b>을 제거했으며, 내년부터 현장 복원 단계에 들어간다.</p>
+      <div class="meta"><span class="tag">구난</span><a class="src" href="https://maritime-executive.com/article/salvage-operation-pulls-final-section-of-msc-baltic-iii-ashore-in-canada" target="_blank" rel="noopener">The Maritime Executive</a></div>
+    </div>
+  </section>
+
+  <section class="cat" id="liner">
+    <div class="cat-head"><span class="idx">B</span><h2>컨테이너·선사</h2><span class="cnt">3건</span></div>
+
+    <div class="article">
+      <h3>"4분기 선사 실적, 시장 예상보다 견조할 것"</h3>
+      <p>HSBC는 스팟운임 하락과 공급과잉 우려에도 선사들의 4분기 실적이 기대를 웃돌 수 있다고 분석했다. 3분기 Maersk 평균운임은 FFE당 3,287달러(+46.5%), CMA CGM은 TEU당 1,892달러(+30.2%)였고, Drewry WCI는 9~11월 평균 <b>FEU당 4,422달러</b>로 직전 분기 대비 6.8% 높았다. Xeneta는 2027년 스팟운임이 30% 하락해도 Maersk 단위원가(FEU당 2,437달러)를 웃돌 것으로 봤다.</p>
+      <div class="meta"><span class="src">출처 미표기(클리핑 원문)</span></div>
+    </div>
+
+    <div class="article" id="art-maersk-one">
+      <h3>Maersk–ONE, 업계 첫 글로벌 남북항로 VSA 추진</h3>
+      <p>Maersk와 ONE이 항로별이 아닌 남북항로 전반을 포괄하는 선복공유협정(VSA)을 검토 중인 것으로 전해졌다(양사 미확인). 출발점으로 거론되는 아시아–남미 서안 항로에서 Maersk는 주간 선복 <b>16.1%</b>, ONE은 <b>9%</b>를 보유해 합산 시 CMA CGM·MSC를 앞서지만 칠레·페루 등의 규제 심사가 변수다.</p>
+      <div class="meta"><a class="src" href="https://gcaptain.com/maersk-and-one-eye-landmark-global-north-south-shipping-alliance/" target="_blank" rel="noopener">gCaptain (The Loadstar)</a></div>
+    </div>
+
+    <div class="article" id="art-cmacgm">
+      <h3>CMA CGM, 첫 자사 소유 자동차운반선 2척 매입</h3>
+      <p>CMA CGM이 싱가포르 Eastern Pacific Shipping으로부터 2025년 건조 7,000CEU급 PCTC 2척(CMA CGM LE MANS·ESTORIL, 구 LAKE VILLARICA·LAKE TRAVIS)을 매입했다. 그간 장기용선 중심이던 자동차 해운 사업에 자본을 직접 투입한 것으로, 자회사 CEVA의 완성차 물류망과 연계해 <b>약 21척</b> 규모 자동차선단 구축을 목표로 한다. 매입가는 공개되지 않았다.</p>
+      <div class="meta"><a class="src" href="https://www.bairdmaritime.com/shipping/dry-cargo/pcc-pctc/cma-cgm-buys-car-carriers" target="_blank" rel="noopener">Baird Maritime</a></div>
+    </div>
+  </section>
+
+  <section class="cat" id="yard">
+    <div class="cat-head"><span class="idx">C</span><h2>조선·기술</h2><span class="cnt">2건</span></div>
+
+    <div class="article" id="art-orderbook">
+      <h3>글로벌 오더북 172.3M CGT 사상 최대 — 인도 지연 경고</h3>
+      <p>Banchero Costa에 따르면 10월 말 주요 7개 선종 오더북은 <b>5,488척·172.3M CGT</b>로 전년 대비 24% 늘었고, 중국 조선소는 2028년까지 벌커·탱커 9,270만 DWT를 인도해야 한다(2025년 실적의 약 3배). 2019~2023년 인도 실적이 없던 신생·재가동 조선소 106곳이 909척을 수주했고, Hengli 중공업은 485척(전 세계 11.2%)을 보유한다. Danish Ship Finance는 2027~2028년 연 1,000만~1,100만 CGT가 지연될 수 있다고 봤다.</p>
+      <div class="meta"><a class="src" href="https://www.shipuniverse.com/?p=29111" target="_blank" rel="noopener">ShipUniverse (Banchero Costa)</a></div>
+    </div>
+
+    <div class="article">
+      <h3>중국 '돌고래 피부' 프로펠러 코팅, VLCC 연료 2.6% 절감</h3>
+      <p>중국과학원 닝보재료연구소와 COSCO Shipping Energy가 개발한 0.1~0.2mm 생체모방 프로펠러 코팅이 2년 넘는 30만톤급 VLCC 실증에서 연료 소모를 <b>2.6%</b> 줄였다. 척당 연간 100만 위안(약 15만 달러) 이상의 연료비와 약 1,000톤의 탄소배출을 절감하며, 코팅 비용은 척당 약 16만 위안이다.</p>
+      <div class="meta"><a class="src" href="https://www.scmp.com/news/china/science/article/3376189/chinese-dolphin-skin-propeller-coating-cuts-supertanker-fuel-use-26" target="_blank" rel="noopener">South China Morning Post</a></div>
+    </div>
+  </section>
+
+  <section class="cat" id="port">
+    <div class="cat-head"><span class="idx">D</span><h2>항만·물류</h2><span class="cnt">4건</span></div>
+
+    <div class="article">
+      <h3>호르무즈 우회 화물 몰린 터키 메르신항, 대기 최장 20일</h3>
+      <p>호르무즈 해협 통항 제한으로 이란 수출입 화물이 터키 메르신·이스켄데룬항으로 몰리면서 메르신항 대기가 최장 <b>20일</b>, 처리량은 정상 능력의 130~140%에 달했다. 상공회의소가 검사 간소화·운영시간 연장을 논의 중이며, 연간 처리능력을 260만→360만 TEU로 늘리는 4억5,500만 달러 규모 East Med Hub 2 확장이 추진되고 있다.</p>
+      <div class="meta"><span class="src">출처 미표기(클리핑 원문)</span></div>
+    </div>
+
+    <div class="article">
+      <h3>Maersk CEO 방문 등 선사들, 호르무즈 밖 Gulftainer에 주목</h3>
+      <p>Maersk의 Vincent Clerc CEO가 샤르자의 Gulftainer 본사를 찾았고, CULines는 11월 20일 Gulftainer와 장기 전략협력을 맺고 China–Gulf Express를 주간 서비스로 격상하기로 했다. 호르무즈 해협 바깥 오만만의 코르파칸 터미널에서 양하한 뒤 육로로 걸프 연안 샤르자 터미널까지 잇는 '해상–육상–해상' 루트가 대안으로 부상하고 있다.</p>
+      <div class="meta"><span class="src">Xinde Marine News</span></div>
+    </div>
+
+    <div class="article">
+      <h3>이집트 홍해 항만, 24시간 화물 1만6천 톤 처리</h3>
+      <p>이집트 홍해항만청은 11월 28일 하루 수출 1만1천 톤·수입 5천 톤, 트럭 846대·차량 116대, 선박 입출항 12회를 처리했다고 밝혔다. 수출이 전체의 약 69%를 차지했고, 누웨이바항은 Arab Bridge Maritime 셔틀로 4,747톤을 처리했다.</p>
+      <div class="meta"><span class="src">portnews</span></div>
+    </div>
+
+    <div class="article">
+      <h3>중국 항만 LNG-레디 선박 기항, 2021년 대비 4배</h3>
+      <p>Kpler 분석에 따르면 중국 항만의 LNG 추진 가능 선박 월간 기항은 2021년 말 약 <b>250회</b>에서 2026년 <b>1,000회 이상</b>으로 늘었고, 컨테이너선이 가장 큰 비중을 차지했다. 다만 이는 LNG 사용 '능력'을 뜻할 뿐 실제 LNG 소비나 중국 내 벙커링을 입증하지는 않는다.</p>
+      <div class="meta"><a class="src" href="https://www.kpler.com/blog/chinas-lng-ready-vessel-arrivals-have-quadrupled-container-ships-lead-the-shift" target="_blank" rel="noopener">Kpler</a></div>
+    </div>
+  </section>
+
+  <section class="cat" id="security">
+    <div class="cat-head"><span class="idx">E</span><h2>해상안보</h2><span class="cnt">2건</span></div>
+
+    <div class="article" id="art-marsa">
+      <h3>소말리아 해적, 예멘 영토서 출발해 UAE 선박 납치</h3>
+      <p>푼틀란드 보안당국은 AFP에 UAE Marsa Ocean Shipping 소유 파나마기 <b>MV Marsa Virgo</b>가 소말리아 무장괴한 6명에게 납치됐다고 밝혔다. 이들은 예멘 남부 소말리아 난민 사회에 잠입해 현지에서 무기를 조달했으며, 소말리아 해적이 예멘 영토에서 공격을 감행한 첫 사례로 꼽힌다. 선원 19명은 안전실로 대피했고, 후속 보도에 따르면 해적들은 곧 하선해 선원은 무사했다.</p>
+      <div class="meta"><a class="src" href="https://www.standardmedia.co.ke/africa/article/2001563275/somali-pirates-hijack-uae-ship-from-yemen-security-officials" target="_blank" rel="noopener">The Standard (AFP)</a></div>
+    </div>
+
+    <div class="article" id="art-rasisa">
+      <h3>사우디 연합군, 후티 Ras Isa 연료항 공습 — 후티는 제다항 공격 주장</h3>
+      <p>사우디 주도 연합군이 24개 목표물 작전의 일환으로 예멘 홍해 최대 연료 수입항 Ras Isa에서 후티 시설 <b>5곳</b>을 파괴했다. 후티는 사우디 홍해 항만 보복을 경고하며 선사들에 선박 철수를 요구했고, 이후 제다항과 동부 가스시설 2곳 타격을 주장했다(사우디 미확인). JMIC는 홍해 남부·바브엘만데브 위협 수준을 '상당'으로 유지했다.</p>
+      <div class="meta"><a class="src" href="https://thedefensepost.com/2026/11/30/houthis-claim-jeddah-port-attack/" target="_blank" rel="noopener">The Defense Post</a></div>
+    </div>
+  </section>
+
+  <section class="cat" id="navy">
+    <div class="cat-head"><span class="idx">F</span><h2>해군·관공선</h2><span class="cnt">3건</span></div>
+
+    <div class="article">
+      <h3>캐나다 해안경비대, 첫 북극·외해 순찰선 CCGS DONJEK 인수</h3>
+      <p>Irving Shipbuilding이 11월 27일 핼리팩스 조선소에서 해안경비대용 북극·외해 순찰선(AOPS) 2척 중 첫 척 CCGS DONJEK을 인도했다. Harry DeWolf급 설계를 개조한 길이 103.6m·배수량 약 6,677톤 선박으로, 어업 순찰·수색구조·쇄빙을 맡는다. 2척 사업비는 21억 캐나다달러이며 2번선 SERMILIK은 2027년 인도된다.</p>
+      <div class="meta"><a class="src" href="https://www.marineinsight.com/ccgs-donjek-delivered-canadian-coast-guard-ccgs-donjek-arctic-offshore-patrol-sh/" target="_blank" rel="noopener">Marine Insight</a></div>
+    </div>
+
+    <div class="article">
+      <h3>푸틴, 극초음속 무장 핵잠수함 '페름' 취역</h3>
+      <p>푸틴 대통령이 세베로드빈스크 Sevmash 조선소에서 Yasen-M급 핵잠수함 <b>페름(Perm)</b>의 해군기 게양식에 참석했다. 그는 2030년까지 Yasen-M급 3척을 포함해 잠수함 5척을 추가 인도하겠다고 밝혔다.</p>
+      <div class="meta"><a class="src" href="https://www.aljazeera.com/news/2026/11/27/putin-unveils-new-russian-nuclear-powered-submarine-with-hypersonic-weapons" target="_blank" rel="noopener">Al Jazeera</a></div>
+    </div>
+
+    <div class="article">
+      <h3>Multraship, 네덜란드 해안경비대용 고속지원선 ENFORCER 명명</h3>
+      <p>네덜란드 예인·구난사 Multraship이 Damen이 건조한 고속 해양지원선 ENFORCER의 명명식을 테르뇌즌 본사에서 열었다. 선박은 Rijksrederij를 통한 정기용선으로 해안경비대가 운용하며, 해상풍력·가스전 증가로 확대된 북해 수색구조·긴급예인·감시 임무를 맡는다.</p>
+      <div class="meta"><a class="src" href="https://maritime-executive.com/article/multraship-christens-enforcer-welcoming-new-vessel-to-dutch-partnership" target="_blank" rel="noopener">The Maritime Executive (Damen)</a></div>
+    </div>
+  </section>
+
+  <section class="cat" id="safety">
+    <div class="cat-head"><span class="idx">G</span><h2>안전·인력</h2><span class="cnt">2건</span></div>
+
+    <div class="article">
+      <h3>필리핀 팔라완 해역 화물선 침수, 선원 11명 구조</h3>
+      <p>필리핀 해안경비대는 팔라완 카가얀실로 인근 Dondonay섬 부근에서 암초에 부딪혀 침수된 화물선 BAHAGIA의 선원 11명을 전원 구조했다. 별도로 해사청(MARINA)은 승객 110명을 태우고 출항 직후 조타장치가 고장 난 여객선 SUPER SHUTTLE의 안전증서를 정지했다.</p>
+      <div class="meta"><a class="src" href="https://www.philstar.com/nation/2026/11/29/2573331/11-rescued-distressed-vessel-palawan" target="_blank" rel="noopener">The Philippine Star</a></div>
+    </div>
+
+    <div class="article">
+      <h3>InterManager 신임 회장에 Maryam Shipmanagement Fradi 선장</h3>
+      <p>선박관리업 국제단체 InterManager가 런던 총회에서 Maryam Shipmanagement CEO Faouzi Fradi 선장을 신임 회장으로 선출했다(전임 BSM의 Sebastian von Hardenberg). 총회에 앞선 세션에서는 호르무즈·흑해 고위험 항해 시 관리사의 위험평가 책임과 근무·휴식시간 준수만으로 해소되지 않는 선원 피로 문제가 논의됐다.</p>
+      <div class="meta"><a class="src" href="https://www.ajot.com/news/captain-fradi-elected-intermanager-president" target="_blank" rel="noopener">AJOT</a></div>
+    </div>
+  </section>
+
+  <footer>
+    <p class="note">본 브리핑은 원문 뉴스레터를 분석해 카테고리별로 재구성·번역한 것입니다. 본문 서술 없는 선박 사진 캡션 약 16건(HUAFA, CENTAURUS, KEITH, 중량물선 GULLIVER의 FJORD→KMC BUSAN 캐러셀 환적 사진, AZAMARA QUEST, VOLENDAM·SEABOURN QUEST, SEDULO, ECSTASEA, LILA VANCOUVER, EVER ECHO, MSC CATANIA, MARION 잔해, HAM 602, COASTAL EXPRESS, PACIFIC GRIFFON 등)과 광고·구독 안내문, 해운·조선업과 직접 관련성이 낮은 기사 3건(타이타닉 생존자 반지 경매, 지역 협동조합의 KNRM 구조대 기부, 'The Colregs Guide' 서평)은 제외했습니다. 각 기사의 "출처"는 별도 조사를 통해 확인된 원문 기사에 하이퍼링크로 연결했으며, 원본이 표기한 출처와 실제로 확인된 게재처가 다른 경우 실제 링크된 게재처명으로 갱신했습니다. 4건(출처 미표기(클리핑 원문), 출처 미표기(클리핑 원문), Xinde Marine News, portnews)은 원문 게재처를 특정하지 못해 출처명만 표기하고 링크는 연결하지 않았습니다. 시장·투자 판단 시 원출처를 직접 확인하시기 바랍니다.</p>
+    <p class="gen">Generated 2026-12-07 · Source file: Google Drive / 20261202_326-02-12-2026.pdf</p>
+  </footer>
+
+</main>
+
+<button class="back-to-top" id="backToTop" aria-label="맨 위로 이동" title="맨 위로">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"></path><path d="M5 12l7-7 7 7"></path></svg>
+</button>
+
+<script>
+  (function(){
+    var sunPath = 'M12 4.5V2.5M12 21.5v-2M4.5 12H2.5M21.5 12h-2M6 6 4.6 4.6M19.4 19.4 18 18M18 6l1.4-1.4M4.6 19.4 6 18M12 16.5A4.5 4.5 0 1 0 12 7.5a4.5 4.5 0 0 0 0 9Z';
+    var moonPath = 'M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z';
+    var icon = document.getElementById('themeIcon');
+    var btn = document.getElementById('themeToggle');
+    function systemDark(){ return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches; }
+    function currentIsDark(){
+      var t = document.documentElement.getAttribute('data-theme');
+      if (t === 'dark') return true;
+      if (t === 'light') return false;
+      return systemDark();
+    }
+    function paintIcon(){
+      var dark = currentIsDark();
+      icon.innerHTML = '<path d="' + (dark ? moonPath : sunPath) + '"></path>';
+    }
+    btn.addEventListener('click', function(){
+      var next = currentIsDark() ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      paintIcon();
+    });
+    paintIcon();
+  })();
+
+  (function(){
+    var toggle = document.getElementById('menuToggle');
+    var panel = document.getElementById('menuPanel');
+    function closeMenu(){
+      panel.hidden = true;
+      toggle.setAttribute('aria-expanded', 'false');
+    }
+    function openMenu(){
+      panel.hidden = false;
+      toggle.setAttribute('aria-expanded', 'true');
+    }
+    toggle.addEventListener('click', function(e){
+      e.stopPropagation();
+      if (panel.hidden) openMenu(); else closeMenu();
+    });
+    panel.addEventListener('click', function(e){
+      if (e.target.tagName === 'A') closeMenu();
+    });
+    document.addEventListener('click', function(e){
+      if (!panel.hidden && !panel.contains(e.target) && e.target !== toggle) closeMenu();
+    });
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape') closeMenu();
+    });
+  })();
+
+  (function(){
+    var btn = document.getElementById('backToTop');
+    function update(){
+      if (window.scrollY > 480) btn.classList.add('show');
+      else btn.classList.remove('show');
+    }
+    window.addEventListener('scroll', update, { passive: true });
+    btn.addEventListener('click', function(){
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    update();
+  })();
+</script>
+
+<script defer src="https://www.gstatic.com/firebasejs/10.13.2/firebase-app-compat.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/10.13.2/firebase-auth-compat.js"></script>
+<script defer src="../auth-gate.js"></script>
+
+</body>
+</html>

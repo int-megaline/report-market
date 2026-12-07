@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maritime Bulletin 328</title>
+<style>html{visibility:hidden;}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Public+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../auth-gate.css">
+<style>
+  :root{
+    --paper:#EEF2F1;
+    --surface:#FFFFFF;
+    --surface-2:#E4EAE8;
+    --ink:#16232C;
+    --ink-soft:#2B3A42;
+    --muted:#5B6D72;
+    --line:#D7DEDC;
+    --line-strong:#BFC9C6;
+    --accent:#1D5C8A;
+    --accent-strong:#0E3A57;
+    --accent-tint:#DCE9F1;
+    --highlight:#B9711F;
+    --highlight-tint:#F3E4D1;
+    --good:#3C7A5A;
+    --shadow:0 1px 2px rgba(14,58,87,0.06), 0 8px 24px rgba(14,58,87,0.06);
+    --radius:14px;
+    --radius-sm:8px;
+    --font-display:'Fraunces', Georgia, 'Noto Serif KR', serif;
+    --font-body:'Public Sans', -apple-system, 'Noto Sans KR', sans-serif;
+    --font-mono:'JetBrains Mono', ui-monospace, 'Noto Sans Mono', monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --paper:#0B1720;
+      --surface:#101F29;
+      --surface-2:#16262F;
+      --ink:#E9EEF0;
+      --ink-soft:#CBD6D9;
+      --muted:#8EA1A6;
+      --line:#22343D;
+      --line-strong:#2E434D;
+      --accent:#5EA6D8;
+      --accent-strong:#8FC4E8;
+      --accent-tint:#16303F;
+      --highlight:#E0A54C;
+      --highlight-tint:#2E2415;
+      --good:#6FBE94;
+      --shadow:0 1px 2px rgba(0,0,0,0.3), 0 12px 28px rgba(0,0,0,0.35);
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#0B1720;
+    --surface:#101F29;
+    --surface-2:#16262F;
+    --ink:#E9EEF0;
+    --ink-soft:#CBD6D9;
+    --muted:#8EA1A6;
+    --line:#22343D;
+    --line-strong:#2E434D;
+    --accent:#5EA6D8;
+    --accent-strong:#8FC4E8;
+    --accent-tint:#16303F;
+    --highlight:#E0A54C;
+    --highlight-tint:#2E2415;
+    --good:#6FBE94;
+    --shadow:0 1px 2px rgba(0,0,0,0.3), 0 12px 28px rgba(0,0,0,0.35);
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:var(--font-body); line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent);}
+  ::selection{ background:var(--accent-tint); }
+  .wrap{ max-width:960px; margin:0 auto; padding:0 24px; }
+
+  /* ---------- masthead ---------- */
+  header.masthead{
+    position:sticky; top:0; z-index:40;
+    background:var(--paper);
+    border-bottom:1px solid var(--line);
+    backdrop-filter:blur(6px);
+  }
+  .masthead-inner{
+    max-width:960px; margin:0 auto; padding:14px 24px;
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+  }
+  .brand{ display:flex; align-items:baseline; gap:8px; flex:none; text-decoration:none; color:inherit; }
+  .brand:hover .word{ color:var(--accent); }
+  .brand:hover{ text-decoration:none; }
+  .brand .word{
+    font-family:var(--font-display); font-weight:600; font-size:17px;
+    letter-spacing:0.01em; white-space:nowrap; transition:color .12s ease;
+  }
+  .brand .issue{
+    font-family:var(--font-mono); font-size:11.5px; color:var(--muted);
+    border-left:1px solid var(--line-strong); padding-left:8px; white-space:nowrap;
+  }
+  .home-link{
+    width:34px; height:34px; border-radius:999px; border:1px solid var(--line-strong);
+    background:var(--surface); display:flex; align-items:center; justify-content:center;
+    flex:none; color:var(--ink-soft); text-decoration:none;
+  }
+  .home-link:hover{ background:var(--accent); border-color:var(--accent); color:#fff; text-decoration:none; }
+  .home-link svg{ width:16px; height:16px; }
+  nav.jump{ display:flex; gap:0; overflow-x:auto; scrollbar-width:none; flex:1 1 auto; min-width:0; justify-content:flex-start; }
+  nav.jump::-webkit-scrollbar{ display:none; }
+  nav.jump a{
+    font-size:12px; font-weight:600; color:var(--muted); text-decoration:none;
+    padding:7px 8px; border-radius:999px; white-space:nowrap;
+  }
+  nav.jump a:hover{ background:var(--surface-2); color:var(--ink); }
+  .theme-toggle{
+    width:34px; height:34px; border-radius:999px; border:1px solid var(--line-strong);
+    background:var(--surface); cursor:pointer; display:flex; align-items:center; justify-content:center;
+    flex:none; color:var(--ink-soft);
+  }
+  .theme-toggle svg{ width:16px; height:16px; }
+
+  .masthead-controls{ display:flex; align-items:center; gap:8px; flex:none; }
+  .menu-wrap{ position:relative; flex:none; }
+  .menu-toggle{
+    width:34px; height:34px; border-radius:999px; border:1px solid var(--line-strong);
+    background:var(--surface); cursor:pointer; display:flex; align-items:center; justify-content:center;
+    color:var(--ink-soft);
+  }
+  .menu-toggle svg{ width:16px; height:16px; }
+  .menu-toggle[aria-expanded="true"]{ background:var(--accent); border-color:var(--accent); color:#fff; }
+  .menu-panel{
+    position:absolute; top:calc(100% + 8px); right:0; width:248px; z-index:60;
+    background:var(--surface); border:1px solid var(--line-strong); border-radius:12px;
+    box-shadow:var(--shadow); padding:8px; display:flex; flex-direction:column; gap:1px;
+    max-height:calc(100vh - 76px); overflow-y:auto;
+  }
+  .menu-panel[hidden]{ display:none; }
+  .menu-group-label{
+    font-family:var(--font-mono); font-size:10.5px; letter-spacing:0.06em; text-transform:uppercase;
+    color:var(--muted); padding:8px 10px 4px;
+  }
+  .menu-panel a{
+    font-size:13px; color:var(--ink-soft); text-decoration:none; padding:8px 10px; border-radius:7px;
+  }
+  .menu-panel a:hover{ background:var(--surface-2); color:var(--ink); }
+  .menu-panel a.sub{ font-size:12.5px; color:var(--muted); padding-left:16px; }
+  .menu-divider{ height:1px; background:var(--line); margin:6px 4px; }
+
+  /* ---------- hero ---------- */
+  .hero{ padding:56px 0 36px; }
+  .eyebrow{
+    font-family:var(--font-mono); font-size:12px; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--accent); display:flex; align-items:center; gap:10px; margin-bottom:16px;
+  }
+  .eyebrow .dot{ width:6px; height:6px; border-radius:50%; background:var(--highlight); }
+  h1{
+    font-family:var(--font-display); font-weight:600; font-size:clamp(32px,5vw,46px);
+    line-height:1.12; margin:0 0 18px; text-wrap:balance; color:var(--accent-strong);
+  }
+  .lede{
+    font-size:16.5px; color:var(--ink-soft); max-width:64ch; margin:0 0 4px;
+  }
+  .lede b{ color:var(--ink); }
+  .source-line{
+    margin-top:14px; font-family:var(--font-mono); font-size:12px; color:var(--muted);
+  }
+
+  /* ---------- manifest / kpi strip ---------- */
+  .manifest{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:1px;
+    background:var(--line); border:1px solid var(--line); border-radius:var(--radius);
+    overflow:hidden; margin:32px 0 8px;
+  }
+  .manifest .cell{ background:var(--surface); padding:18px 18px; }
+  .manifest .cell .num{
+    font-family:var(--font-display); font-weight:600; font-size:28px; color:var(--ink);
+    font-variant-numeric:tabular-nums;
+  }
+  .manifest .cell .lbl{ font-size:12.5px; color:var(--muted); margin-top:4px; }
+  @media (max-width:720px){ .manifest{ grid-template-columns:repeat(2,1fr); } }
+
+  /* ---------- top stories ---------- */
+  .top-stories{ margin:40px 0 0; scroll-margin-top:76px; }
+  .top-stories h2.mini{
+    font-family:var(--font-mono); font-size:12px; text-transform:uppercase; letter-spacing:0.07em;
+    color:var(--muted); margin:0 0 16px; font-weight:600;
+  }
+  .story-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+  .story-card{
+    display:block; background:var(--surface); border:1px solid var(--line); border-radius:12px;
+    padding:16px 16px 14px; text-decoration:none; color:inherit; transition:border-color .15s;
+  }
+  .story-card:hover{ border-color:var(--accent); }
+  .story-card .cat-label{
+    font-family:var(--font-body); font-weight:600; font-size:11px; letter-spacing:0.02em; color:var(--accent);
+    margin-bottom:8px; display:block;
+  }
+  .story-card h3{ font-family:var(--font-display); font-size:15.5px; font-weight:600; margin:0 0 8px; line-height:1.35; color:var(--ink); }
+  .story-card p{ font-size:12.5px; color:var(--muted); margin:0; line-height:1.5; }
+  @media (max-width:820px){ .story-grid{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:560px){ .story-grid{ grid-template-columns:1fr; } }
+
+  /* ---------- key indicators ---------- */
+  .indicators{ margin:44px 0 0; scroll-margin-top:76px; }
+  .indicators h2.mini{
+    font-family:var(--font-mono); font-size:12px; text-transform:uppercase; letter-spacing:0.07em;
+    color:var(--muted); margin:0 0 16px; font-weight:600;
+  }
+  .ind-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:14px; }
+  .ind-card{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    padding:18px 20px; scroll-margin-top:76px;
+  }
+  .ind-card h3{ font-family:var(--font-display); font-size:14.5px; font-weight:600; margin:0 0 3px; color:var(--ink); }
+  .ind-card .ind-note{ font-size:11.5px; color:var(--muted); margin:0 0 14px; }
+  .ind-row{ display:grid; grid-template-columns:112px 1fr 56px; align-items:center; gap:10px; padding:4px 0; }
+  .ind-row .ilbl{ font-size:12px; color:var(--ink-soft); }
+  .ind-row .itrack{ height:9px; background:var(--surface-2); border-radius:4px; overflow:hidden; }
+  .ind-row .ifill{ height:100%; border-radius:4px; background:var(--accent); }
+  .ind-row .ifill.dim{ background:var(--line-strong); }
+  .ind-row .ival{ font-family:var(--font-mono); font-size:11.5px; color:var(--ink-soft); text-align:right; font-variant-numeric:tabular-nums; }
+  .ind-card .ind-src{ margin-top:12px; font-family:var(--font-mono); font-size:10.5px; color:var(--muted); }
+  .ind-card .ind-src a{ color:var(--accent); text-decoration:none; border-bottom:1px dotted var(--accent); }
+  .ind-card .ind-src a:hover{ border-bottom-style:solid; }
+  @media (max-width:720px){ .ind-grid{ grid-template-columns:1fr; } .ind-row{ grid-template-columns:96px 1fr 48px; } }
+
+  /* ---------- distribution bar chart ---------- */
+  .chart-block{ margin:44px 0 8px; }
+  .chart-block h2.mini{
+    font-family:var(--font-mono); font-size:12px; text-transform:uppercase; letter-spacing:0.07em;
+    color:var(--muted); margin:0 0 16px; font-weight:600;
+  }
+  .bar-row{ display:grid; grid-template-columns:150px 1fr 34px; align-items:center; gap:12px; padding:6px 0; }
+  .bar-row .name{ font-size:13.5px; color:var(--ink-soft); }
+  .bar-track{ height:10px; background:var(--surface-2); border-radius:4px; overflow:hidden; }
+  .bar-fill{ height:100%; background:var(--accent); border-radius:4px; }
+  .bar-row .count{ font-family:var(--font-mono); font-size:12.5px; color:var(--muted); text-align:right; font-variant-numeric:tabular-nums; }
+
+  /* ---------- summary ---------- */
+  .summary{ margin:48px 0; padding:24px 26px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); }
+  .summary h2{ font-family:var(--font-display); font-size:20px; font-weight:600; margin:0 0 12px; color:var(--accent-strong); }
+  .summary p{ margin:0 0 12px; color:var(--ink-soft); font-size:15px; }
+  .summary p:last-child{ margin-bottom:0; }
+
+  /* ---------- category sections ---------- */
+  section.cat{ margin:56px 0; scroll-margin-top:76px; }
+  .cat-head{ display:flex; align-items:baseline; gap:12px; margin-bottom:6px; border-bottom:2px solid var(--ink); padding-bottom:12px; }
+  .cat-head .idx{ font-family:var(--font-mono); font-size:13px; color:var(--accent); font-weight:600; }
+  .cat-head h2{ font-family:var(--font-display); font-size:24px; font-weight:600; margin:0; }
+  .cat-head .cnt{ margin-left:auto; font-family:var(--font-mono); font-size:12.5px; color:var(--muted); }
+  .cat-desc{ font-size:13.5px; color:var(--muted); margin:10px 0 22px; max-width:64ch; }
+
+  .article{ padding:18px 0; border-bottom:1px solid var(--line); }
+  .article:last-child{ border-bottom:none; }
+  .article h3{ font-family:var(--font-display); font-size:17px; font-weight:600; margin:0 0 8px; line-height:1.4; }
+  .article p{ margin:0 0 10px; font-size:14.5px; color:var(--ink-soft); }
+  .article .meta{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .tag{ font-family:var(--font-mono); font-size:11px; padding:3px 8px; border-radius:5px; border:1px solid var(--line-strong); color:var(--muted); }
+  .tag.hl{ background:var(--highlight-tint); border-color:transparent; color:var(--highlight); font-weight:600; }
+  .src{ font-family:var(--font-mono); font-size:11.5px; color:var(--muted); }
+  .src::before{ content:"출처 · "; }
+  a.src{ color:var(--accent); text-decoration:none; border-bottom:1px dotted var(--accent); }
+  a.src:hover{ border-bottom-style:solid; }
+
+  /* ---------- footer ---------- */
+  footer{ margin-top:72px; padding:32px 0 56px; border-top:1px solid var(--line); }
+  footer .note{ font-size:13px; color:var(--muted); max-width:70ch; margin:0 0 10px; }
+  footer .gen{ font-family:var(--font-mono); font-size:11.5px; color:var(--muted); margin-top:18px; }
+
+  @media (max-width:640px){
+    nav.jump{ display:none; }
+    .manifest{ grid-template-columns:repeat(2,1fr); }
+    .bar-row{ grid-template-columns:104px 1fr 28px; }
+  }
+
+  /* ---------- back to top ---------- */
+  .back-to-top{
+    position:fixed; right:20px; bottom:20px; z-index:50;
+    width:42px; height:42px; border-radius:999px; border:1px solid var(--line-strong);
+    background:var(--surface); color:var(--ink-soft); box-shadow:var(--shadow);
+    display:flex; align-items:center; justify-content:center; cursor:pointer;
+    opacity:0; visibility:hidden; transform:translateY(8px);
+    transition:opacity .15s ease, transform .15s ease, background .12s ease;
+  }
+  .back-to-top.show{ opacity:1; visibility:visible; transform:translateY(0); }
+  .back-to-top:hover{ background:var(--accent); border-color:var(--accent); color:#fff; }
+  .back-to-top svg{ width:18px; height:18px; }
+</style>
+</head>
+<body>
+
+<div id="authGate" class="auth-gate">
+  <div class="auth-card">
+    <p class="auth-brand">MEGALINE</p>
+    <p class="auth-sub">Daily Maritime Report 로그인</p>
+    <form id="authForm">
+      <input type="email" id="authEmail" placeholder="이메일" autocomplete="username" required>
+      <input type="password" id="authPassword" placeholder="비밀번호" autocomplete="current-password" required>
+      <button type="submit">로그인</button>
+      <p class="auth-error" id="authError" hidden></p>
+    </form>
+    <a href="#" id="authForgot" class="auth-forgot">비밀번호를 잊으셨나요?</a>
+  </div>
+</div>
+<script>
+  // Optimistic reveal: if this browser was signed in last time, show the page
+  // immediately instead of waiting for Firebase's async session check (that
+  // check still runs via auth-gate.js and will correct this if it was wrong).
+  (function () {
+    try {
+      if (localStorage.getItem("mgDailyReportAuthed") === "1") {
+        var g = document.getElementById("authGate");
+        if (g) g.style.display = "none";
+        document.documentElement.style.visibility = "visible";
+      }
+    } catch (e) {}
+  })();
+</script>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="brand" href="../" title="MEGALINE Daily Report 허브로 돌아가기">
+      <span class="word">Maritime Bulletin</span>
+      <span class="issue">No.328</span>
+    </a>
+    <nav class="jump">
+      <a href="#heavy">중량물·오프쇼어</a>
+      <a href="#box">컨테이너·항로</a>
+      <a href="#tanker">탱커·에너지</a>
+      <a href="#build">신조·친환경 연료</a>
+      <a href="#port">항만·예선</a>
+      <a href="#reg">제도·안전·해체</a>
+      <a href="#navy">해군·방산</a>
+    </nav>
+    <div class="masthead-controls">
+      <a class="home-link" href="../" aria-label="전체 리포트 목록으로" title="전체 리포트 목록으로">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"></path><path d="M5.5 10v9a1 1 0 0 0 1 1H9.5v-6h5v6H17.5a1 1 0 0 0 1-1v-9"></path></svg>
+      </a>
+      <button class="theme-toggle" id="themeToggle" aria-label="테마 전환" title="라이트/다크 전환">
+        <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></svg>
+      </button>
+      <div class="menu-wrap">
+        <button class="menu-toggle" id="menuToggle" aria-haspopup="true" aria-expanded="false" aria-controls="menuPanel" aria-label="차트 바로가기 메뉴" title="차트 바로가기">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+        </button>
+        <div class="menu-panel" id="menuPanel" role="menu" hidden>
+          <div class="menu-group-label">차트 바로가기</div>
+          <a href="#top-stories" role="menuitem">오늘의 주요 기사</a>
+          <a href="#kpi" role="menuitem">브리핑 개요 지표</a>
+          <a href="#dist-chart" role="menuitem">카테고리별 기사 분포</a>
+          <div class="menu-divider"></div>
+          <div class="menu-group-label">카테고리별 상세</div>
+          <a href="#heavy" role="menuitem">A · 중량물·오프쇼어</a>
+          <a href="#box" role="menuitem">B · 컨테이너·항로</a>
+          <a href="#tanker" role="menuitem">C · 탱커·에너지</a>
+          <a href="#build" role="menuitem">D · 신조·친환경 연료</a>
+          <a href="#port" role="menuitem">E · 항만·예선</a>
+          <a href="#reg" role="menuitem">F · 제도·안전·해체</a>
+          <a href="#navy" role="menuitem">G · 해군·방산</a>
+          <div class="menu-divider"></div>
+          <div class="menu-group-label">핵심 지표</div>
+          <a class="sub" href="#ind-altfuel" role="menuitem">· 11월 대체연료 발주 구성</a>
+          <a class="sub" href="#ind-altytd" role="menuitem">· 대체연료 발주 누계 증가율</a>
+          <a class="sub" href="#ind-captank" role="menuitem">· Capital Tankers 매입가 vs 감정가</a>
+          <a class="sub" href="#ind-capfleet" role="menuitem">· Capital Tankers 선대</a>
+          <a class="sub" href="#ind-pakistan" role="menuitem">· 파키스탄 1월물 LNG 응찰가</a>
+          <a class="sub" href="#ind-brazil" role="menuitem">· 브라질 원유 수출 중 EU 비중</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <div class="eyebrow"><span class="dot"></span>DAILY BRIEFING · MEGALINE 참고용</div>
+    <h1>2026년 12월 4일자<br>해운·조선업계 데일리 브리핑</h1>
+    <p class="lede">Maasmond Maritime이 발행하는 <b>Daily Collection of Maritime Press Clippings 제328호</b>(2026-12-04, 45,300+ 구독자 대상 배포)를 분석해 중량물·오프쇼어, 컨테이너·항로, 탱커·에너지, 신조·친환경 연료, 항만·예선, 제도·안전·해체, 해군·방산 7개 영역으로 재구성한 브리핑입니다. MODEC의 Gato do Mato FPSO 선체 결합과 Conrad의 Mako 가스전 MOPU 개조 착수 등 중량물·오프쇼어 섹션은 Megaline 사업과의 연관성을 우선 검토했습니다.</p>
+    <div class="source-line">원본 · Google Drive "20261204_328-04-12-2026.pdf" (Drive 폴더 1zpoB58gu98WD74_k4kMMKUk0Sd1dSh-P)</div>
+  </section>
+
+  <section class="top-stories" id="top-stories">
+    <h2 class="mini">오늘의 주요 기사</h2>
+    <div class="story-grid">
+      <a class="story-card" href="#art-modec">
+        <span class="cat-label">A · 중량물·오프쇼어</span>
+        <h3>MODEC, Gato do Mato FPSO 선체 결합 조기 완료</h3>
+        <p>다조선소 병행 건조 첫 적용 — 수면 위 결합 1주 앞당겨.</p>
+      </a>
+      <a class="story-card" href="#art-mako">
+        <span class="cat-label">A · 중량물·오프쇼어</span>
+        <h3>Conrad, Mako 가스전 MOPU 강재 절단</h3>
+        <p>잭업 Valaris 104 개조, 바탐 PaxOcean — 2027년 4분기 첫 가스.</p>
+      </a>
+      <a class="story-card" href="#art-dnv">
+        <span class="cat-label">D · 신조·친환경 연료</span>
+        <h3>11월 대체연료선 발주 79척, 2년 내 최대</h3>
+        <p>COSL LNG 추진 해양지원선 46척이 견인 — 누계 443척(+78%).</p>
+      </a>
+      <a class="story-card" href="#art-captank">
+        <span class="cat-label">C · 탱커·에너지</span>
+        <h3>Capital Tankers, 신조 원유선 14척 16.1억 달러 인수</h3>
+        <p>감정가보다 5.77억 달러 저렴 — 2027~28년 조기 인도 슬롯.</p>
+      </a>
+      <a class="story-card" href="#art-hapag">
+        <span class="cat-label">B · 컨테이너·항로</span>
+        <h3>Hapag-Lloyd, 2027년 1분기 수에즈 완전 복귀</h3>
+        <p>12월 단계적 복귀 시작 — 우회 운임 프리미엄 축소 국면.</p>
+      </a>
+      <a class="story-card" href="#art-jmbaxi">
+        <span class="cat-label">F · 제도·안전·해체</span>
+        <h3>인도에 10억 달러 EU 기준 선박해체 단지</h3>
+        <p>J M Baxi·Hapag-Lloyd·Priya Blue — 좌초식 대신 도크 방식.</p>
+      </a>
+    </div>
+  </section>
+
+  <div class="manifest" id="kpi">
+    <div class="cell"><div class="num">25</div><div class="lbl">분석 기사 수</div></div>
+    <div class="cell"><div class="num">7</div><div class="lbl">분류 카테고리</div></div>
+    <div class="cell"><div class="num">79척</div><div class="lbl">11월 대체연료선 발주</div></div>
+    <div class="cell"><div class="num">2</div><div class="lbl">중량물·오프쇼어 관련</div></div>
+  </div>
+
+  <div class="chart-block" id="dist-chart">
+    <h2 class="mini">카테고리별 기사 분포</h2>
+    <div class="bar-row"><div class="name">컨테이너·항로</div><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><div class="count">5</div></div>
+    <div class="bar-row"><div class="name">제도·안전·해체</div><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><div class="count">5</div></div>
+    <div class="bar-row"><div class="name">신조·친환경 연료</div><div class="bar-track"><div class="bar-fill" style="width:80%"></div></div><div class="count">4</div></div>
+    <div class="bar-row"><div class="name">항만·예선</div><div class="bar-track"><div class="bar-fill" style="width:80%"></div></div><div class="count">4</div></div>
+    <div class="bar-row"><div class="name">탱커·에너지</div><div class="bar-track"><div class="bar-fill" style="width:60%"></div></div><div class="count">3</div></div>
+    <div class="bar-row"><div class="name">중량물·오프쇼어</div><div class="bar-track"><div class="bar-fill" style="width:40%"></div></div><div class="count">2</div></div>
+    <div class="bar-row"><div class="name">해군·방산</div><div class="bar-track"><div class="bar-fill" style="width:40%"></div></div><div class="count">2</div></div>
+  </div>
+
+  <section class="indicators" id="indicators">
+    <h2 class="mini">핵심 지표 한눈에 보기</h2>
+    <div class="ind-grid">
+      <div class="ind-card" id="ind-altfuel">
+        <h3>11월 대체연료선 79척, LNG가 84%</h3>
+        <p class="ind-note">DNV AFI 기준 11월 발주 척수, 연료별.</p>
+        <div class="ind-row"><div class="ilbl">LNG</div><div class="itrack"><div class="ifill" style="width:100%"></div></div><div class="ival">66척</div></div>
+        <div class="ind-row"><div class="ilbl">LPG/에탄</div><div class="itrack"><div class="ifill dim" style="width:15%"></div></div><div class="ival">10척</div></div>
+        <div class="ind-row"><div class="ilbl">메탄올</div><div class="itrack"><div class="ifill dim" style="width:5%"></div></div><div class="ival">3척</div></div>
+        <div class="ind-src">출처 · <a href="https://gcaptain.com/alternative-fuel-ship-orders-hit-two-year-high-as-lng-dominates-newbuilding-market/" target="_blank" rel="noopener">gCaptain (DNV)</a></div>
+      </div>
+      <div class="ind-card" id="ind-altytd">
+        <h3>연간 누계 증가율, 한 달 새 57%→78%</h3>
+        <p class="ind-note">전년 동기 대비 대체연료선 발주 누계 증가율.</p>
+        <div class="ind-row"><div class="ilbl">1~11월 누계 (443척)</div><div class="itrack"><div class="ifill" style="width:100%"></div></div><div class="ival">+78%</div></div>
+        <div class="ind-row"><div class="ilbl">1~10월 누계</div><div class="itrack"><div class="ifill dim" style="width:73%"></div></div><div class="ival">+57%</div></div>
+        <div class="ind-src">출처 · <a href="https://gcaptain.com/alternative-fuel-ship-orders-hit-two-year-high-as-lng-dominates-newbuilding-market/" target="_blank" rel="noopener">gCaptain (DNV)</a></div>
+      </div>
+      <div class="ind-card" id="ind-captank">
+        <h3>14척 매입가, 감정가보다 26% 낮아</h3>
+        <p class="ind-note">VLCC 11척·수에즈맥스 3척, 브로커 2곳 감정가 평균 대비.</p>
+        <div class="ind-row"><div class="ilbl">브로커 감정가</div><div class="itrack"><div class="ifill dim" style="width:100%"></div></div><div class="ival">21.9억$</div></div>
+        <div class="ind-row"><div class="ilbl">인수가</div><div class="itrack"><div class="ifill" style="width:74%"></div></div><div class="ival">16.1억$</div></div>
+        <div class="ind-src">출처 · <a href="https://www.bairdmaritime.com/shipping/tankers/capital-tankers-buys-14-newbuilds" target="_blank" rel="noopener">Baird Maritime</a></div>
+      </div>
+      <div class="ind-card" id="ind-capfleet">
+        <h3>Capital Tankers 선대 33척→47척</h3>
+        <p class="ind-note">건조 중 선박 포함, 14척 인도 완료 시.</p>
+        <div class="ind-row"><div class="ilbl">인수 후</div><div class="itrack"><div class="ifill" style="width:100%"></div></div><div class="ival">47척</div></div>
+        <div class="ind-row"><div class="ilbl">인수 전</div><div class="itrack"><div class="ifill dim" style="width:70%"></div></div><div class="ival">33척</div></div>
+        <div class="ind-src">출처 · <a href="https://www.bairdmaritime.com/shipping/tankers/capital-tankers-buys-14-newbuilds" target="_blank" rel="noopener">Baird Maritime</a></div>
+      </div>
+      <div class="ind-card" id="ind-pakistan">
+        <h3>파키스탄, MMBtu당 27달러대도 거부</h3>
+        <p class="ind-note">1월 9~11일 인도분 DES 응찰가(모두 거부), 12월물은 응찰 없음.</p>
+        <div class="ind-row"><div class="ilbl">차순위 응찰</div><div class="itrack"><div class="ifill dim" style="width:100%"></div></div><div class="ival">$28.878</div></div>
+        <div class="ind-row"><div class="ilbl">최저 응찰</div><div class="itrack"><div class="ifill" style="width:94%"></div></div><div class="ival">$27.29</div></div>
+        <div class="ind-src">출처 · <a href="https://mettisglobal.news/PLL-rejects-January-cargo-bids-ranging-up-to-2888MMBtu-65341" target="_blank" rel="noopener">Mettis Global</a></div>
+      </div>
+      <div class="ind-card" id="ind-brazil">
+        <h3>브라질 해상 원유 수출 중 EU행 19%</h3>
+        <p class="ind-note">2026년 1~10월 누계, 백만 배럴.</p>
+        <div class="ind-row"><div class="ilbl">전체 해상 수출 (+21.9%)</div><div class="itrack"><div class="ifill dim" style="width:100%"></div></div><div class="ival">719</div></div>
+        <div class="ind-row"><div class="ilbl">EU행 (+19.3%)</div><div class="itrack"><div class="ifill" style="width:19%"></div></div><div class="ival">137.8</div></div>
+        <div class="ind-src">출처 · <a href="https://www.bairdmaritime.com/shipping/tankers/brazil-eu-crude-exports-rise" target="_blank" rel="noopener">Baird Maritime (Intermodal)</a></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="summary">
+    <h2>오늘의 핵심 흐름</h2>
+    <p>이번 호를 관통하는 키워드는 '선박을 미리 확보하려는 경쟁'이다. Capital Tankers는 최대주주로부터 2027~28년 인도분 신조 원유선 14척을 감정가보다 26% 낮은 값에 넘겨받았는데, 회사가 직접 밝힌 대로 비교 가능한 신조 슬롯 대부분이 2030년 이후 인도라는 점이 거래의 본질이다. 조선 슬롯이 사실상 자산이 된 시장에서는 계열사 옵션을 보유한 선주가 신규 발주자보다 3년 가까이 앞서 출발한다.</p>
+    <p>탱커 수요 측면에서는 무역정책이 물동 경로를 바꾸고 있다. EU-메르코수르 협정에 따른 수출세 반감으로 브라질산 원유의 EU행이 5~10월 41% 늘었고, 동시에 인도의 브라질산 도입은 세 배로 뛰었다. 유럽행 전환은 항해 거리를 줄이지만 인도행 장거리 물량이 이를 상쇄하는 구조로, VLCC·수에즈맥스 톤마일은 당분간 견조할 전망이다. 반면 파키스탄은 MMBtu당 27달러대 LNG 응찰마저 거부해 카타르 공급 차질 이후 수입국의 가격 저항이 뚜렷해졌다.</p>
+    <p>컨테이너 부문은 정상화와 재편이 동시에 진행 중이다. Hapag-Lloyd가 2027년 1분기 수에즈 완전 복귀를 공언하면서 희망봉 우회로 묶였던 선복이 풀릴 차례이고, 남북항로에서는 Maersk·CMA CGM의 ASAS2 종료, ONE의 '항로별 VSA' 노선 확인, 싱가포르–프리맨틀 증편 등 노선 단위의 파트너 재조합이 이어진다. 신조 측면에서는 11월 대체연료선 발주가 2년 만의 최대치를 기록했고, IMO 넷제로 협상의 불확실성 속에서도 LNG가 연간 발주의 3분의 2를 차지하며 사실상 표준이 되고 있다.</p>
+    <p>중량물·오프쇼어 관점에서 주목할 것은 '분할 건조 후 결합·개조' 방식의 확산이다. MODEC은 일본·중국 등 여러 야드에서 선체 블록을 병행 제작해 FPSO를 결합하는 방식을 처음 성공시켰고, Conrad는 중동에서 옮겨온 잭업 리그를 바탐에서 MOPU로 개조하기 시작했다. 대형 블록과 리그의 야드 간 이동이 늘어날수록 반잠수식·중량물 운송선의 역할도 함께 커진다는 점에서, COSL의 해양지원선 59척 발주와 함께 아시아 오프쇼어 프로젝트 파이프라인을 계속 추적할 필요가 있다.</p>
+  </div>
+
+  <section class="cat" id="heavy">
+    <div class="cat-head"><span class="idx">A</span><h2>중량물·오프쇼어</h2><span class="cnt">2건</span></div>
+
+    <div class="article" id="art-modec">
+      <h3>MODEC, Shell Gato do Mato FPSO 선체 결합 조기 완료</h3>
+      <p>MODEC이 브라질 Shell Orca 프로젝트용 <b>FPSO Gato do Mato</b>의 선체 결합(hull mating)을 마쳤다. 선체 블록을 여러 조선소에서 병행 제작하는 모듈식 건조를 처음 적용한 사례로, 해상 수면 위 결합은 일정보다 1주 앞서 끝났고 10월 말 입거해 수중 용접·라이저 지지구조 설치 등 잔여 공정을 진행 중이다. 중국 파트너 COSCO와의 20년 협력이 다(多)조선소 치수관리의 관건이었다는 설명이다.</p>
+      <div class="meta"><span class="tag hl">HTV 연관</span><span class="tag">FPSO</span><a class="src" href="https://www.offshore-mag.com/vessels/news/55422013/modec-concludes-gato-do-mato-fpso-hull-mating" target="_blank" rel="noopener">Offshore Magazine</a></div>
+    </div>
+
+    <div class="article" id="art-mako">
+      <h3>Conrad, 인니 Mako 가스전 MOPU 첫 강재 절단</h3>
+      <p>Conrad Asia Energy가 서나투나해 Duyung PSC의 Mako 가스전에 투입할 이동식 해상생산설비(MOPU) 첫 강재 절단식을 바탐 PaxOcean 야드에서 열었다. 10월 초 도착한 잭업 리그 <b>Valaris 104</b>를 개조하는 방식이며, 시공은 PT Duta Marine/PT Pakarti Tirtoagung이 맡았다. 예산·일정 모두 계획대로이며 첫 가스 생산 목표는 2027년 4분기다.</p>
+      <div class="meta"><span class="tag hl">HTV 연관</span><span class="tag">MOPU 개조</span><a class="src" href="https://www.oedigital.com/news/544629-conrad-advances-mako-gas-project-with-mopu-construction-start" target="_blank" rel="noopener">OE Digital</a></div>
+    </div>
+  </section>
+
+  <section class="cat" id="box">
+    <div class="cat-head"><span class="idx">B</span><h2>컨테이너·항로</h2><span class="cnt">5건</span></div>
+
+    <div class="article" id="art-hapag">
+      <h3>Hapag-Lloyd, 2027년 1분기 수에즈 완전 복귀 전망</h3>
+      <p>Hapag-Lloyd CEO Rolf Habben Jansen은 12월부터 단계적으로 수에즈 항로 복귀를 시작해 2027년 1분기에 완전 복귀를 마칠 것이라고 밝혔다. 홍해 우회로 높아진 운임 덕에 올해 실적 전망을 세 차례 상향했으며, Maersk와는 9월부터 일부 서비스를 수에즈로 되돌린 바 있다.</p>
+      <div class="meta"><span class="tag">수에즈 복귀</span><a class="src" href="https://live.euronext.com/en/financial-news/hapag-lloyd-make-full-return-suez-canal-early-2027-ceo-says" target="_blank" rel="noopener">Reuters</a></div>
+    </div>
+
+    <div class="article">
+      <h3>Maersk·CMA CGM, 아시아–남미 동안 ASAS2 공동운항 종료</h3>
+      <p>마지막 공동 항차 650W가 12월 8일 상하이를 출항한 뒤 ASAS2는 폐지되고, Maersk는 파트너 없이 단독 운영하는 ASAS로 해당 항로를 커버한다. 유럽 노선에서는 브라질 Itapoá의 북유럽 직기항이 유지되고 Rio Grande는 환적 방식이 계속된다.</p>
+      <div class="meta"><a class="src" href="https://en.clickpetroleoegas.com.br/maersk-ends-cma-cgm-partnership-on-asia-east-coast-south-america-route-while-keeping-direct-service-from-itapoa-brazil-to-northern-europe-mhbb01/" target="_blank" rel="noopener">Click Petróleo e Gás (MundoMaritimo 인용)</a></div>
+    </div>
+
+    <div class="article">
+      <h3>ONE, Maersk와 남북항로 '얼라이언스설' 부인</h3>
+      <p>ONE은 Maersk와의 남북항로 글로벌 얼라이언스 결성설을 공식 부인하면서, 복수 선사와 남북 네트워크 구축을 논의 중이라고 확인했다. 파트너는 항로별로 선정한다는 입장이어서, 통합 얼라이언스보다는 노선 단위 선복공유(VSA)의 분산형 구조가 될 가능성이 크다.</p>
+      <div class="meta"><span class="tag">얼라이언스</span><span class="src">Asian Shipper News</span></div>
+    </div>
+
+    <div class="article">
+      <h3>Maersk·ONE, 싱가포르–프리맨틀 주 2항차로 증편</h3>
+      <p>Maersk(WAC)와 ONE(WAU)이 12월 말부터 싱가포르–프리맨틀 간 양방향 주간 항차를 2회로 늘린다. 탄중펠레파스 출발 개편 로테이션은 Daphne(653E, 12월 28일)가, 두 번째 루프 첫 항차는 AS CALIFORNIA가 맡으며 Maersk 기준 운항 기간은 6일이다.</p>
+      <div class="meta"><span class="src">Container News</span></div>
+    </div>
+
+    <div class="article">
+      <h3>Straits Orient Lines, 포트클랑–인도 동안 피더 신설</h3>
+      <p>SOL이 1,700TEU급 전용 선복으로 말레이시아 포트클랑(Westports)과 인도 첸나이·비사카파트남을 격주 직결하는 SES 서비스를 개시했다. 11월 24일 첫 기항선 SOL PROMISE 선상에서 기념식이 열렸다.</p>
+      <div class="meta"><span class="src">Asian Shipper News</span></div>
+    </div>
+  </section>
+
+  <section class="cat" id="tanker">
+    <div class="cat-head"><span class="idx">C</span><h2>탱커·에너지</h2><span class="cnt">3건</span></div>
+
+    <div class="article" id="art-captank">
+      <h3>Capital Tankers, 신조 원유선 14척 16.1억 달러에 일괄 인수</h3>
+      <p>오슬로 상장 Capital Tankers가 최대주주 Capital Maritime으로부터 건조 중인 <b>VLCC 11척·수에즈맥스 3척</b>을 16.1억 달러에 사들인다. 헝리조선 VLCC 11척과 HD현대삼호 수에즈맥스 2척 옵션(합계 15.025억 달러)에 대한조선 리세일 Athos II(1.072억 달러)를 더한 것으로, 브로커 감정가 평균(21.9억 달러)보다 5.77억 달러 싸다. 인도 시기는 2027년 7월~2028년 3분기로, 비슷한 신조 슬롯 대부분이 2030년 인도라는 점이 핵심이다. 선대는 33척에서 47척(VLCC 26척)으로 늘어난다.</p>
+      <div class="meta"><span class="tag">VLCC</span><a class="src" href="https://www.bairdmaritime.com/shipping/tankers/capital-tankers-buys-14-newbuilds" target="_blank" rel="noopener">Baird Maritime</a></div>
+    </div>
+
+    <div class="article" id="art-brazil">
+      <h3>브라질산 원유 EU행 5~10월 41% 급증…수출세 인하 효과</h3>
+      <p>EU-메르코수르 잠정 무역협정 발효(5월 1일)로 EU행 원유 수출세가 12%에서 6%로 낮아지면서 5~10월 브라질의 EU향 해상 원유 출하가 전년 대비 41% 늘었다(1~4월은 12.9% 감소). Intermodal은 이 물동량이 VLCC·수에즈맥스 수요를 받치는 반면, 아시아 화물의 유럽 전환은 톤마일을 줄일 수 있다고 진단했다. 인도의 브라질산 도입은 1~10월 약 3배로 늘었다.</p>
+      <div class="meta"><span class="tag">톤마일</span><a class="src" href="https://www.bairdmaritime.com/shipping/tankers/brazil-eu-crude-exports-rise" target="_blank" rel="noopener">Baird Maritime (Intermodal)</a></div>
+    </div>
+
+    <div class="article">
+      <h3>파키스탄, 12월물 LNG 응찰 '0건'…1월물도 가격 이유로 거부</h3>
+      <p>Pakistan LNG Limited의 현물 입찰에서 12월 25~26일 인도분은 응찰이 없었고, 1월 9~11일분 두 건(TotalEnergies MMBtu당 27.29달러, BP 28.878달러)은 가격 문제로 거부됐다. 카타르산 공급 차질로 겨울철 현물 의존이 커진 상황에서 두 번째 연속 유찰이다.</p>
+      <div class="meta"><span class="tag">LNG</span><a class="src" href="https://mettisglobal.news/PLL-rejects-January-cargo-bids-ranging-up-to-2888MMBtu-65341" target="_blank" rel="noopener">Mettis Global</a></div>
+    </div>
+  </section>
+
+  <section class="cat" id="build">
+    <div class="cat-head"><span class="idx">D</span><h2>신조·친환경 연료</h2><span class="cnt">4건</span></div>
+
+    <div class="article" id="art-dnv">
+      <h3>11월 대체연료선 발주 79척, 2년 만에 월간 최대</h3>
+      <p>DNV AFI 집계에 따르면 11월 대체연료 선박 발주는 79척으로 2년 만에 최고치를 기록했고, 연초 이후 누계는 443척으로 전년 동기 대비 78% 늘었다. LNG가 66척(해양지원선 46척 포함)을 차지했는데, 이는 중국 COSL의 해양지원선 59척(약 16.4억 달러) 단일 발주 영향이 컸다. IMO 넷제로 프레임워크 협상이 교착된 가운데서도 LNG가 연간 발주의 67%를 차지하며 상업적 선택지로 굳어지는 흐름이다.</p>
+      <div class="meta"><span class="tag">LNG 추진</span><span class="tag">OSV</span><a class="src" href="https://gcaptain.com/alternative-fuel-ship-orders-hit-two-year-high-as-lng-dominates-newbuilding-market/" target="_blank" rel="noopener">gCaptain</a></div>
+    </div>
+
+    <div class="article">
+      <h3>OOCL, 2.4만TEU 메탄올 이중연료선 3번선 'OOCL Faith' 명명</h3>
+      <p>난퉁 COSCO KHI(NACKS)에서 건조 중인 2.4만TEU급 메탄올 이중연료 컨테이너선 7척 시리즈의 세 번째 선박 명명식이 열렸다. 5월 OOCL Wisdom, 8월 OOCL Grace에 이어 현존 최대 메탄올 이중연료선이 차례로 선대에 합류하고 있다.</p>
+      <div class="meta"><span class="tag">메탄올</span><a class="src" href="https://www.manifoldtimes.com/?p=80667" target="_blank" rel="noopener">Manifold Times</a></div>
+    </div>
+
+    <div class="article">
+      <h3>KTU조선, Robert Allan 설계 9,000DWT ATB 강재 절단</h3>
+      <p>인도네시아 군도 내 팜유·바이오연료 등 액체화학품 수송용 9,000DWT ATB 탱크바지와 TRAnsfer 2700 푸셔 예인선의 건조가 시작됐다. 예인선과 바지를 일체형으로 설계해 일반 예인 방식 대비 속도·연료효율을 높였고, 바지 갑판에는 컨테이너·잡화 적재도 가능하다. RINA 선급 규칙을 따른다.</p>
+      <div class="meta"><span class="src">Robert Allan Ltd.</span></div>
+    </div>
+
+    <div class="article">
+      <h3>Motorship 연료전환 콘퍼런스, 12월 8~10일 함부르크 개최</h3>
+      <p>제47회 Propulsion & Future Fuels 콘퍼런스가 BIMCO 사무차장의 IMO 중기조치 기조연설로 시작해 암모니아·메탄올·수소·원자력 추진, 기존선 개조(공기윤활·선상 탄소포집) 세션을 다룬다. 규제 방향을 선박·기술 투자 결정으로 옮기는 실무 과제가 핵심 의제다.</p>
+      <div class="meta"><span class="src">The Motorship</span></div>
+    </div>
+  </section>
+
+  <section class="cat" id="port">
+    <div class="cat-head"><span class="idx">E</span><h2>항만·예선</h2><span class="cnt">4건</span></div>
+
+    <div class="article">
+      <h3>BAM, 아일랜드 로슬레어항 3번 선석 연장 3,300만 유로 수주</h3>
+      <p>Iarnród Éireann이 BAM과 로슬레어 유로포트 3번 선석 약 90m 연장·육상전원(OPS) 설치 계약을 11월 24일 체결했다. 덩케르크항과 공동 추진하는 EU 공동재원 사업(총 3,850만 유로)의 일환으로, 더 긴 RoRo 페리 투입을 위한 것이며 2028년 완공 예정이다.</p>
+      <div class="meta"><span class="tag">RoRo</span><a class="src" href="https://www.bairdmaritime.com/shipping/ports/rosslare-berth-3-extension-contract" target="_blank" rel="noopener">Baird Maritime</a></div>
+    </div>
+
+    <div class="article">
+      <h3>캐나다 수세인트마리에 2.5억 달러 복합항만 건설</h3>
+      <p>HOPA Ports와 수세인트마리시가 243에이커 유휴 산업부지에 해운·철도·도로를 잇는 복합항만을 개발한다. 연방정부와 온타리오주가 절반씩 2.5억 캐나다달러를 지원하며, 연간 240만t 이상의 광물·임산물·건자재를 처리할 계획이다. 2028년 부지 정비, 2029년 본공사 착수, 2031년 완공이 목표다.</p>
+      <div class="meta"><a class="src" href="https://maritime-executive.com/article/canada-to-build-new-multimodal-port-in-the-great-lakes" target="_blank" rel="noopener">The Maritime Executive</a></div>
+    </div>
+
+    <div class="article">
+      <h3>로테르담 RWG, ABB에 안벽크레인 11기 현대화 발주</h3>
+      <p>유럽 대표 자동화 터미널 Rotterdam World Gateway가 ABB에 STS 크레인 11기의 자동화·제어·구동 시스템 교체를 맡겼다. 터미널 운영을 유지하며 단계적으로 진행해 2027년 마무리한다.</p>
+      <div class="meta"><a class="src" href="https://offshoresource.com/news/maritime/abb-to-modernize-11-ship-to-shore-cranes-at-rotterdam-world-gateway/" target="_blank" rel="noopener">Offshore Source</a></div>
+    </div>
+
+    <div class="article">
+      <h3>SAAM 창립 65주년…2030년 규모 확대 목표 제시</h3>
+      <p>미주 최대(세계 3위) 예선사 SAAM Towage와 항공화물 물류 Aerosan을 거느린 칠레 SAAM이 65주년을 맞아 2030년까지 규모 확대·사업지역 다변화·재무 안정이라는 목표를 내놨다(회사 측은 규모를 다시 두 배로 키우겠다고 소개). 올해만 신조 예인선 6척을 도입하는 등 선대 교체와 실시간 운항관제센터(CCO)가 성장 축이다.</p>
+      <div class="meta"><span class="tag">예선</span><a class="src" href="https://www.ajot.com/news/saam-celebrates-65-years-alongside-its-customers" target="_blank" rel="noopener">SAAM (AJOT 게재)</a></div>
+    </div>
+  </section>
+
+  <section class="cat" id="reg">
+    <div class="cat-head"><span class="idx">F</span><h2>제도·안전·해체</h2><span class="cnt">5건</span></div>
+
+    <div class="article" id="art-jmbaxi">
+      <h3>J M Baxi·Hapag-Lloyd, 인도에 10억 달러 선박해체 단지 추진</h3>
+      <p>인도 J M Baxi가 Hapag-Lloyd(소수지분 참여 예정), 해체업체 Priya Blue와 함께 알랑 인근 소시야에 해변 좌초(beaching) 대신 도크·슬립웨이 방식의 EU 기준 해체 단지를 계획 중이다. BIMCO는 향후 10년간 1만6,000척 이상이 해체돼야 한다고 추산하며, 유럽의회는 11월 25일 알랑 야드 두 곳의 EU 승인 목록 등재에 반대(찬성 377·반대 214)했다.</p>
+      <div class="meta"><span class="tag">선박해체</span><span class="src">Portnews (ETInfra 인용)</span></div>
+    </div>
+
+    <div class="article">
+      <h3>라이베리아, 4년 연속 세계 최대 선적국</h3>
+      <p>Lloyd's List 순위에서 라이베리아가 총톤수 기준 1위를 지켰고 마셜제도·파나마가 뒤를 이었다. 6월 세계 최초로 3억GT를 돌파했으며(전년비 +9.3%), UNCTAD 기준 연초 5,846척·4억4,650만DWT로 세계 상선 선복의 17.7%를 차지한다. 12월 유엔 안보리 의장국으로서 해양안보 고위급 토의를 주재한다.</p>
+      <div class="meta"><span class="tag">선적</span><a class="src" href="https://cyprusshippingnews.com/2026/12/01/liberia-tops-global-ship-registry-rankings-for-fourth-consecutive-year/" target="_blank" rel="noopener">Cyprus Shipping News</a></div>
+    </div>
+
+    <div class="article">
+      <h3>LR·영국 NPL, 자율운항 검증 3년 협력 MoU</h3>
+      <p>Lloyd's Register와 영국 국립물리연구소(NPL)가 영국 해양자율운항 검증 테스트베드(MAAT) 구축을 위한 3년 협력에 합의했다. AI·배출저감·데이터 표준·소재시험·양자기술까지 포괄하며, "기술이 작동하는지가 아니라 안전하다는 신뢰할 만한 증거가 있는지"가 관건이라는 설명이다.</p>
+      <div class="meta"><span class="tag">자율운항</span><a class="src" href="https://www.lr.org/en/knowledge/press-room/press-listing/press-release/2026/npl-and-lr-sign-agreement-to-accelerate-maritime-innovation-and-assurance/" target="_blank" rel="noopener">Lloyd's Register</a></div>
+    </div>
+
+    <div class="article">
+      <h3>Swedish Club, 사고 사례 기반 안전교육 자료 전면 개방</h3>
+      <p>선주상호보험 Swedish Club이 로그인이 필요했던 온라인 손해방지 교육 자료를 업계 전체에 무료 공개했다. 실제 사고 시나리오·영상·토의 질문으로 구성돼 선사 기술관리자와 해양교육기관이 자체 교육과정을 짤 수 있도록 했다.</p>
+      <div class="meta"><span class="tag">안전</span><a class="src" href="https://cyprusshippingnews.com/2026/12/04/the-swedish-club-opens-loss-prevention-training-to-wider-maritime-industry/" target="_blank" rel="noopener">Cyprus Shipping News</a></div>
+    </div>
+
+    <div class="article">
+      <h3>Hydrex, 입거 없이 해수 배출관 영구 교체 사례 공개</h3>
+      <p>Hydrex 잠수·기술팀이 코퍼댐을 이용해 덩케르크(229m 벌크선 스크러버관), 로테르담(249m 원유선), 제벨알리(199m 자동차선), 파나마(238m 크루즈선)에서 선박을 띄운 채 배출관을 교체했다. 모두 정박 기간 중 누설시험까지 마쳐 별도 입거를 피했다.</p>
+      <div class="meta"><a class="src" href="https://maritime-executive.com/article/permanent-on-site-pipe-repairs-around-the-world" target="_blank" rel="noopener">The Maritime Executive (Hydrex)</a></div>
+    </div>
+  </section>
+
+  <section class="cat" id="navy">
+    <div class="cat-head"><span class="idx">G</span><h2>해군·방산</h2><span class="cnt">2건</span></div>
+
+    <div class="article">
+      <h3>캐나다 잠수함 Corner Brook, 6개월 전개 마치고 귀항</h3>
+      <p>빅토리아급 잠수함 HMCS Corner Brook이 RIMPAC 2026 실사격 훈련에서 Mark 48 어뢰로 퇴역 순양함 ex-USS Mobile Bay를 격침하고, 이후 북극 작전(Operation LATITUDE·NATO Arctic Sentry)에 참가한 뒤 에스퀴몰트로 돌아왔다. 2025년 4월 현대화 후 복귀한 이래 최장 전개다.</p>
+      <div class="meta"><a class="src" href="https://ukdefencejournal.org.uk/?p=74942" target="_blank" rel="noopener">UK Defence Journal (Tom Dunlop)</a></div>
+    </div>
+
+    <div class="article">
+      <h3>Damen Naval, 콜롬비아 PES 호위함 통합군수지원 Ghenova에 발주</h3>
+      <p>Damen Naval이 COTECMAR에서 건조 중인 콜롬비아 해군 첫 PES 호위함의 군수지원분석(LSA) 업무를 현지 엔지니어링사 Ghenova Colombia에 맡겼다(2026~2029년). 120여 장비 공급사 권고를 하나의 DB로 묶어 30년 운용 정비계획의 기반으로 삼는다. Damen은 현지 기업 100곳 이상과 접촉해 170건 넘는 견적을 요청했다.</p>
+      <div class="meta"><span class="tag">현지화</span><a class="src" href="https://maritime-executive.com/article/damen-naval-awards-ghenova-contract-for-colombian-pes-frigate-programme" target="_blank" rel="noopener">The Maritime Executive</a></div>
+    </div>
+  </section>
+
+  <footer>
+    <p class="note">본 브리핑은 원문 뉴스레터를 분석해 카테고리별로 재구성·번역한 것입니다. 선박 사진 캡션 등 순수 화보성 항목(Heerema BALDER 계류 지원, Bibby Line eCSOV STAFFORDSHIRE 의장, 푸에르토프린세사 크루즈 터미널 항공사진, 말레이시아 해군 훈련함 등)과 해운·조선업과 직접 관련성이 낮은 기사(Marella Cruises 항공 연계 상품 홍보, 네덜란드 1928년 건조 내항선 NOMADISCH 복원 등 2건)는 제외했습니다. 각 기사의 "출처"는 별도 조사를 통해 확인된 원문 기사에 하이퍼링크로 연결했으며, 원본이 표기한 출처와 실제로 확인된 게재처가 다른 경우 실제 링크된 게재처명으로 갱신했습니다. 6건(Asian Shipper News, Container News, Asian Shipper News, Robert Allan Ltd., The Motorship, Portnews (ETInfra 인용))은 원문 게재처를 특정하지 못해 출처명만 표기하고 링크는 연결하지 않았습니다. 시장·투자 판단 시 원출처를 직접 확인하시기 바랍니다.</p>
+    <p class="gen">Generated 2026-12-07 · Source file: Google Drive / 20261204_328-04-12-2026.pdf</p>
+  </footer>
+
+</main>
+
+<button class="back-to-top" id="backToTop" aria-label="맨 위로 이동" title="맨 위로">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"></path><path d="M5 12l7-7 7 7"></path></svg>
+</button>
+
+<script>
+  (function(){
+    var sunPath = 'M12 4.5V2.5M12 21.5v-2M4.5 12H2.5M21.5 12h-2M6 6 4.6 4.6M19.4 19.4 18 18M18 6l1.4-1.4M4.6 19.4 6 18M12 16.5A4.5 4.5 0 1 0 12 7.5a4.5 4.5 0 0 0 0 9Z';
+    var moonPath = 'M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z';
+    var icon = document.getElementById('themeIcon');
+    var btn = document.getElementById('themeToggle');
+    function systemDark(){ return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches; }
+    function currentIsDark(){
+      var t = document.documentElement.getAttribute('data-theme');
+      if (t === 'dark') return true;
+      if (t === 'light') return false;
+      return systemDark();
+    }
+    function paintIcon(){
+      var dark = currentIsDark();
+      icon.innerHTML = '<path d="' + (dark ? moonPath : sunPath) + '"></path>';
+    }
+    btn.addEventListener('click', function(){
+      var next = currentIsDark() ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      paintIcon();
+    });
+    paintIcon();
+  })();
+
+  (function(){
+    var toggle = document.getElementById('menuToggle');
+    var panel = document.getElementById('menuPanel');
+    function closeMenu(){
+      panel.hidden = true;
+      toggle.setAttribute('aria-expanded', 'false');
+    }
+    function openMenu(){
+      panel.hidden = false;
+      toggle.setAttribute('aria-expanded', 'true');
+    }
+    toggle.addEventListener('click', function(e){
+      e.stopPropagation();
+      if (panel.hidden) openMenu(); else closeMenu();
+    });
+    panel.addEventListener('click', function(e){
+      if (e.target.tagName === 'A') closeMenu();
+    });
+    document.addEventListener('click', function(e){
+      if (!panel.hidden && !panel.contains(e.target) && e.target !== toggle) closeMenu();
+    });
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape') closeMenu();
+    });
+  })();
+
+  (function(){
+    var btn = document.getElementById('backToTop');
+    function update(){
+      if (window.scrollY > 480) btn.classList.add('show');
+      else btn.classList.remove('show');
+    }
+    window.addEventListener('scroll', update, { passive: true });
+    btn.addEventListener('click', function(){
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    update();
+  })();
+</script>
+
+<script defer src="https://www.gstatic.com/firebasejs/10.13.2/firebase-app-compat.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/10.13.2/firebase-auth-compat.js"></script>
+<script defer src="../auth-gate.js"></script>
+
+</body>
+</html>
