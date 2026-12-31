@@ -1,3 +1,4 @@
+@import url("site-theme.css");
 .auth-gate{
   position:fixed; inset:0; z-index:9999;
   background:var(--paper); display:flex; align-items:center; justify-content:center; padding:24px;

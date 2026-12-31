@@ -1,0 +1,65 @@
+/* 사이트 공통 디자인: C안 테크 슬레이트 + 가로 모드. auth-gate.css가 불러옴 */
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap");
+/* 가로 모드: 폭 1000px 이상(태블릿 가로, PC)에서만 적용. 좁은 화면은 기존 레이아웃 유지 */
+@media (min-width:1000px){
+  body .wrap, body .masthead-inner{ max-width:1520px; padding-left:32px; padding-right:32px; }
+  body nav.jump{ padding-left:4px; }
+  body nav.jump a{ padding:7px 6px; }
+
+  /* 리포트 페이지 */
+  body main.wrap:has(#top-stories){ display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); column-gap:24px; align-items:start; }
+  body main.wrap:has(#top-stories) > *{ grid-column:1 / -1; min-width:0; }
+  body main.wrap:has(#top-stories) > .hero{ padding:40px 0 28px; }
+  body main.wrap:has(#top-stories) .lede{ max-width:104ch; }
+  body main.wrap:has(#top-stories) > .top-stories{ grid-column:1 / span 8; grid-row:2; margin-top:0; }
+  body main.wrap:has(#top-stories) > .manifest{ grid-column:1 / span 8; grid-row:3; margin:20px 0 0; }
+  body main.wrap:has(#top-stories) > .chart-block{
+    grid-column:9 / -1; grid-row:2 / span 2; align-self:stretch; margin:0; scroll-margin-top:76px;
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px 22px;
+    display:flex; flex-direction:column;
+  }
+  body .chart-block .bar-row{ grid-template-columns:112px minmax(0,1fr) 26px; padding:8px 0; flex:1 1 auto; max-height:64px; }
+  body main.wrap:has(#top-stories) > .indicators{ margin-top:36px; }
+  body .ind-grid{ grid-template-columns:repeat(3,minmax(0,1fr)); }
+  body .ind-row{ grid-template-columns:minmax(76px,34%) minmax(0,1fr) 68px; }
+  body .ind-row .ival{ overflow-wrap:anywhere; }
+  body main.wrap:has(#top-stories) > .summary{ margin:36px 0 0; padding:28px 32px; columns:2; column-gap:44px; }
+  body .summary h2{ column-span:all; margin-bottom:16px; }
+  body .summary p{ break-inside:avoid; }
+  body section.cat{ margin:48px 0 0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+  body .cat-head, body .cat-desc{ grid-column:1 / -1; }
+  body .cat-desc{ margin:0; max-width:none; }
+  body .article, body .article:last-child{
+    display:flex; flex-direction:column; scroll-margin-top:76px;
+    background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:18px 20px;
+  }
+  body .article .meta{ margin-top:auto; }
+  body footer .note{ max-width:none; }
+
+  /* 허브 첫 화면 */
+  body .report-grid{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (min-width:1360px){
+  body .ind-grid{ grid-template-columns:repeat(4,minmax(0,1fr)); }
+  body section.cat{ grid-template-columns:repeat(3,minmax(0,1fr)); }
+  body .report-grid{ grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+
+/* 색상·글꼴 */
+:root:root:root:root{--paper:#EDF0F3;--surface:#FFFFFF;--surface-2:#E3E8ED;--ink:#18212B;--ink-soft:#36424F;--muted:#5C6976;--line:#D6DDE4;--line-strong:#B7C1CB;--accent:#256A85;--accent-strong:#18212B;--accent-tint:#DDEEF3;--highlight:#1E5C74;--highlight-tint:#D5EAF0;--chart:#7FBFCF;--chart-dim:#C6CED6;--track:#E8EDF1;--font-display:'IBM Plex Sans KR',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;--font-body:'IBM Plex Sans KR',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;--font-mono:'IBM Plex Mono','IBM Plex Sans KR',monospace;--shadow:0 1px 2px rgba(0,0,0,.05),0 6px 20px rgba(0,0,0,.05);}
+:root:root:root:root[data-theme='dark']{--paper:#10161D;--surface:#18212B;--surface-2:#222D39;--ink:#EAF0F5;--ink-soft:#C5D0DA;--muted:#8F9DAB;--line:#2A3643;--line-strong:#3D4B5A;--accent:#8CCBDB;--accent-strong:#F2F7FA;--accent-tint:#1A303A;--highlight:#A5DAE7;--highlight-tint:#1B3540;--chart:#7FBFCF;--chart-dim:#485563;--track:#263240;--shadow:none}
+@media (prefers-color-scheme:dark){:root:root:root:root:not([data-theme='light']){--paper:#10161D;--surface:#18212B;--surface-2:#222D39;--ink:#EAF0F5;--ink-soft:#C5D0DA;--muted:#8F9DAB;--line:#2A3643;--line-strong:#3D4B5A;--accent:#8CCBDB;--accent-strong:#F2F7FA;--accent-tint:#1A303A;--highlight:#A5DAE7;--highlight-tint:#1B3540;--chart:#7FBFCF;--chart-dim:#485563;--track:#263240;--shadow:none}}
+
+html:root body .bar-fill,html:root body .ifill{background:var(--chart)}
+html:root body .ifill.dim{background:var(--chart-dim)}
+html:root body .bar-track,html:root body .itrack{background:var(--track)}
+html:root body{word-break:keep-all;overflow-wrap:break-word}
+html:root body .ind-row .ival,html:root body .count,html:root body .num{font-variant-numeric:tabular-nums}
+html:root body h1{letter-spacing:-.025em;font-weight:700}
+html:root body h2,html:root body h3{letter-spacing:-.012em}
+html:root body .mini,html:root body .eyebrow{letter-spacing:.02em}
+html:root body header.masthead{background:#18212B;border-color:#18212B}
+html:root body .brand .word{color:#fff}
+html:root body .brand .sub,html:root body .brand .issue,html:root body nav.jump a{color:#B4C0CC}
+html:root body nav.jump a:hover{background:#2A3643;color:#fff}
+html:root body .brand:hover .word{color:#8CCBDB}
